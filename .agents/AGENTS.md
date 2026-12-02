@@ -21,6 +21,7 @@ Before implementing:
 - If multiple interpretations exist, present them. Don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
+- Inside AFK `delivery-phase`, settle each uncertainty, interpretation, or unclear point as an Autonomous Decision, record it as that skill requires, and continue.
 
 ## 2. Simplicity First
 

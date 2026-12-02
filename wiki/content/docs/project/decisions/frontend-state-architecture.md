@@ -9,7 +9,7 @@ Status: accepted (2026-11-14, template default; revised the same day: every asyn
 
 ## Context
 
-The starter needs one default for client-side logic, so each project does not invent its own mix of `useEffect` fetches, ad-hoc flags, promise actors and global stores. Page content already comes from Server Components and [tagged readers](../runbooks/content-caching.md). The default covers the interactive parts.
+The starter needs one default for client-side logic, so each project does not invent its own mix of `useEffect` fetches, ad-hoc flags, promise actors and global stores. Page content already comes from Server Components and [server readers](../runbooks/content.md). The default covers the interactive parts.
 
 ## Decision
 
@@ -17,7 +17,7 @@ One rule first: **every asynchronous read in the browser goes through the TanSta
 
 ### Server Components and tagged readers: page content
 
-Server Components read Payload through the `"use cache"` readers in each entity's `remote/server.ts`. Client machinery is for interactive islands only.
+Server Components read content through the readers in each entity's `remote/server.ts`. Client machinery is for interactive islands only.
 
 ### TanStack Query: all browser async data
 

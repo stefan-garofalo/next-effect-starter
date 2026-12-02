@@ -4,9 +4,6 @@
   "commitGate": "enabled",
   "lint": {
     "exclude": [
-      "src/app/(payload)/**",
-      "src/payload-types.ts",
-      "src/server/cms/migrations/**",
       "src/ui/components/**"
     ],
     "scopes": [

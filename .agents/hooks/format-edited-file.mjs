@@ -974,7 +974,7 @@ async function verifyLintFiles(root, filePaths) {
     else diagnostics.push(...verified.diagnostics);
   }
   if (selection.javascriptPaths.length > 0 && selection.failures.length === 0) {
-    const result = await selection.runtime.runManagedLint({root, paths: selection.javascriptPaths.map((file) => path.relative(root, path.resolve(root, file)).split(path.sep).join("/")), output: "json"});
+    const result = await selection.runtime.runManagedLint({root, paths: selection.javascriptPaths.map((file) => path.relative(root, path.resolve(root, file)).split(path.sep).join("/")), output: "json", prepare: false});
     for (const owner of result.results ?? []) {
       const parsed = normalizeManagedDiagnostics(owner.diagnostics, root, owner.scope, "");
       if (parsed.ok) diagnostics.push(...parsed.diagnostics);

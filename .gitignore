@@ -42,15 +42,9 @@ next-env.d.ts
 node_modules
 
 certificates
-# local Payload uploads (production uses S3-compatible storage)
-/media
-
 # design-taste-frontend working files
 /.taste-skill
 
 # direnv: .envrc is shared (no secrets); personal additions go in .envrc.local
 !.envrc
 .direnv
-
-# alchemy
-.alchemy/

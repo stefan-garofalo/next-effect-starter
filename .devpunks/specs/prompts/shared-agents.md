@@ -48,6 +48,7 @@ This prompt spec is a Built Artifact. `hi update` renders it again from Project 
 - `implement-spec`: `skills/implement-spec/SKILL.md`
 - `improve-codebase-architecture`: `skills/improve-codebase-architecture/SKILL.md`
 - `make-tsuite`: `skills/make-tsuite/SKILL.md`
+- `opensrc`: `skills/opensrc/SKILL.md`
 - `parallel-research`: `skills/parallel-research/SKILL.md`
 - `prototype`: `skills/prototype/SKILL.md`
 - `repo-asset-management`: `skills/repo-asset-management/SKILL.md`
@@ -56,6 +57,7 @@ This prompt spec is a Built Artifact. `hi update` renders it again from Project 
 - `simplify`: `skills/simplify/SKILL.md`
 - `swarm-planner`: `skills/swarm-planner/SKILL.md`
 - `tdd`: `skills/tdd/SKILL.md`
+- `to-factory`: `skills/to-factory/SKILL.md`
 - `wayfinder`: `skills/wayfinder/SKILL.md`
 - `write-backlog`: `skills/write-backlog/SKILL.md`
 - `write-graph-based-skills`: `skills/write-graph-based-skills/SKILL.md`

@@ -14,7 +14,9 @@ docs ingest or no-op, and validation are complete.
   files and exclude them from staging.
 - Compare the trees. When the final tree differs from the pre-review candidate,
   rerun every required release classification and exact-tree provider proof against
-  the final commit. A failed or unavailable required proof blocks closeout.
+  the final commit. A failed required proof returns to repair through
+  [failure continuity](../references/failure-continuity.md); a proof
+  unavailable for missing access selects [human steering](human-steering.md).
 - Push the final commit, then await its CI result and report it per check. When
   the project has no full-suite CI or CI runs no E2E, run the one local broad run
   instead, covering only what CI lacks, and report it as a local broad run.
@@ -24,21 +26,27 @@ docs ingest or no-op, and validation are complete.
   1. Read `gh pr view --json body,isDraft,author,state,reviewRequests`.
   2. Resolve `$pr` and regenerate its Managed Region from final evidence:
      Verification, Runtime Validation, UI Evidence Links, CI per check, and
-     the Pass Report route and open findings. Write it with
-     `gh pr edit --body-file`.
+     the Pass Report route and open findings. Then write the
+     [Autonomous Decisions Block](#autonomous-decisions-block) above it. Write
+     the body with `gh pr edit --body-file`.
   3. When the PR is open and a draft, run `gh pr ready`.
   4. Request review from the Directing Human, the person who asked for the
      change, with `gh pr edit --add-reviewer <login>` when their login is
-     known and differs from the PR author; otherwise report who must approve.
-  5. Read back: the Managed Region bytes match, `isDraft` is false, and the
+     known and differs from the PR author; otherwise name the Directing Human
+     as merge reviewer in the report and ask nothing. An
+     [Orchestrated Track](../SKILL.md#orchestrated-track) skips this request.
+  5. Read back: the Managed Region and Autonomous Decisions Block bytes match,
+     `isDraft` is false, and the
      review request is present when step 4 ran.
   6. In `provider-task` mode, record on every linked Task through
      `write-backlog`'s delivery-status branch the pull request state `ready`
-     and the step 4 outcome: the requested reviewer, or who must approve when
-     no request was sent. Read it back.
+     and the step 4 outcome: the requested reviewer, or the named Directing
+     Human when no request was sent. Read it back.
 
-  A failed write stops closeout with the exact failed step; a rerun starts at
-  step 1. Merge stays with the human.
+  A write that fails for missing access selects
+  [human steering](human-steering.md); repair any other failed write and rerun
+  from step 1. Merge stays with the human, or with the Orchestrator of an
+  [Orchestrated Track](../SKILL.md#orchestrated-track).
 - After exact-tree proof passes, route final directly observed delivery facts
   through `write-backlog`'s
   [delivery-status branch](../../write-backlog/references/delivery-status.md).
@@ -57,6 +65,33 @@ docs ingest or no-op, and validation are complete.
 - Report debugging result or explicit skip reason.
 - Report docs ingest result or explicit no-op reason.
 - For UI changes, verify the `$pr` Evidence section, or the PR-ready handoff when no PR exists, carries the durable before/after `UI Evidence` links.
+
+## Autonomous Decisions Block
+
+Delivery owns this block; `$pr` owns only its Managed Region. Write the block
+first in the PR body, above the Managed Region, between
+`<!-- hi:autonomous-decisions:start -->` and
+`<!-- hi:autonomous-decisions:end -->`; rewrite only those bytes on each
+refresh. With no Autonomous Decision, write `Autonomous Decisions: none`
+between the markers.
+
+```markdown
+<!-- hi:autonomous-decisions:start -->
+## ⚠️ Autonomous Decisions
+
+> [!CAUTION]
+> Delivery took <n> decisions without the human; <k> are OUTSIDE ACCEPTED
+> BOUNDS. Review each one before merge.
+
+| Bounds | Question | Decision | Evidence | How to reverse |
+| --- | --- | --- | --- | --- |
+| **OUT-OF-BOUNDS** | ... | ... | ... | ... |
+| in-bounds | ... | ... | ... | ... |
+<!-- hi:autonomous-decisions:end -->
+```
+
+List every decision in the Delivery Handoff's `autonomous_decisions`,
+out-of-bounds rows first.
 
 ## PR Watch
 
@@ -79,7 +114,8 @@ reviewers, so the watch starts once the handover marks the PR ready for review.
    or when the polling bound runs out. Report `mergeable`, `not mergeable` or
    `pending` with the reason: the open checks, open findings or named blocker.
 
-Delivery never merges; the human merges.
+Delivery never merges; the human merges, or the Orchestrator of an
+[Orchestrated Track](../SKILL.md#orchestrated-track) after its `ready` line.
 
 ## Accepted Repair Continuity
 
@@ -90,7 +126,11 @@ reruns and risk-triggered second-pass eligibility. Preserve the opening
 
 ## Output
 
-Return a concise delivery report with:
+Return a concise delivery report. It opens with the Autonomous Decisions
+block before any other line: `⚠️ AUTONOMOUS DECISIONS: <n> taken, <k> outside
+accepted bounds`, then each out-of-bounds decision (question, answer,
+evidence, how to reverse it), then each in-bounds one. With none, it opens
+with `Autonomous Decisions: none`. Then report:
 
 - goal
 - current phase state
@@ -104,5 +144,7 @@ Return a concise delivery report with:
 - exit: done, blocked, or split into follow-up
 
 Emit the [common Phase Result](../references/context-continuity.md#common-phase-result)
-with pointers to this completion evidence. Continue only in Full Delivery;
+with pointers to this completion evidence. Write it to the
+[Delivery Handoff file](../references/phase-handoff.md#delivery-handoff-file).
+Continue only in Full Delivery;
 otherwise stop at the requested boundary.

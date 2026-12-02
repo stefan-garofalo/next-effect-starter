@@ -9,7 +9,7 @@ description: Creates execution-ready `PLAN.md` artifacts by composing `grilling`
 
 - **Role:** higher-order planning orchestrator
 - **Entrypoint type:** public entrypoint
-- **Upstream:** `requirements-phase` after `spec-written`, with the current retained agent-ready `ARCHITECTURE.md` and `SPEC.md` and its `planning-discovery` report; steps 1 to 11 run while `write-backlog` runs, and step 12 waits for its written or provider-absent result; `implement-spec` for an execution-only amendment
+- **Upstream:** `requirements-phase` after `spec-written`, with the current retained agent-ready `ARCHITECTURE.md` and `SPEC.md` and its `planning-discovery` report; steps 1 to 11 run while `write-backlog` runs, and step 12 waits for its written or provider-absent result; `requirements-phase` plan-only input for a missing, stale, or execution-only-amended plan
 - **Delegates to:** `planning-discovery` for bounded readonly orientation when subagents are available, reusing a supplied report; `$grilling`, `$parallel-research`, `$swarm-planner`, `$tdd`, `$codebase-design`; `plan-reviewer` for the final readonly plan review
 - **Downstream:** retained execution-ready `PLAN.md` and its verified immutable blob URL, returned to `requirements-phase` for the Requirements result; `delivery-phase` and `implement-spec` execute it
 - **Entry conditions:** scope is clear enough to plan; stop if required planning inputs or tools are missing
@@ -28,6 +28,14 @@ description: Creates execution-ready `PLAN.md` artifacts by composing `grilling`
 - MUST use `$wait-what`
 
 Create a plan first. Never implement code in this skill.
+
+Inside AFK `delivery-phase`, every plan-shaping question (each `$grilling`
+round, response set, missing input and blocking ambiguity, and each
+`$swarm-planner` or `$tdd` step that would ask, confirm or stop) becomes an
+[Autonomous Decision](../delivery-phase/SKILL.md#afk): choose the recommended
+answer from evidence, mark its bounds, record it in the decision ledger and
+return it in the Phase Result's `changed_facts`. Ask the user nothing; only
+missing access stops planning.
 
 Before naming or rewriting domain concepts, read the canonical glossary in the
 routed `requirements-grill` status artifact. Preserve its canonical terms;
@@ -50,7 +58,7 @@ silently renaming them.
 6. After `$grilling` completes, continue to plan synthesis; backlog eligibility
    remains step 14.
 7. If readonly discovery has independent code paths, specs, backlog items, external docs, or hypotheses, read and use `$parallel-research` before final task synthesis.
-8. Research with `opensrc path <package>` or `opensrc path <owner>/<repo>` plus primary-source web docs when current behavior matters.
+8. Research package or repository source through `$opensrc`, plus primary-source web docs when current behavior matters.
 9. Locate scoped `AGENTS.md` files for every planned task path. Scoped guidance
    uses one final `## Skills` table with `Skill | Exact trigger`. Select only
    non-phase rows whose exact triggers match the task, then open each selected
@@ -89,7 +97,9 @@ silently renaming them.
 ### Default workflow
 
 1. Derive host, owner, tracker, and scope from repo state instead of assuming them.
-2. Ask only for missing high-impact inputs such as scope, goal, or backlog target.
+2. Derive high-impact inputs such as scope, goal, or backlog target from
+   evidence. Outside AFK `delivery-phase`, ask only for the ones still missing;
+   inside it, take an Autonomous Decision.
 3. Every plan-shaping question in each `$grilling` round must use the exact block: `Decision`, `Recommendation`, `Question`, `Why it matters`.
 4. Keep `$grilling`, `$parallel-research`, `$swarm-planner`, `$tdd`, and `$codebase-design` as visible inputs to one planning run; record when `$parallel-research`, `planning-discovery`, or `plan-reviewer` is used or intentionally skipped because the work is not split-friendly or subagents are unavailable.
 5. Build the plan's Wiki Context before task synthesis. Resolve the wiki

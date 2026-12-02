@@ -1,6 +1,5 @@
 import { Suspense, use } from "react";
 import type { SiteFooter as SiteFooterDoc } from "@/entities/site";
-import { footerLinks } from "@/entities/site";
 
 interface SiteFooterProps {
   appName: string;
@@ -8,15 +7,14 @@ interface SiteFooterProps {
 }
 
 const FooterContent = ({ appName, footer }: SiteFooterProps) => {
-  const doc = use(footer);
-  const links = footerLinks(doc);
+  const { note, links } = use(footer);
   return (
     <>
-      <p>{doc.note ?? appName}</p>
+      <p>{note ?? appName}</p>
       {links.length > 0 ? (
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {links.map((link) => (
-            <li key={link.id}>
+            <li key={link.href}>
               <a className="hover:text-foreground" href={link.href}>
                 {link.label}
               </a>

@@ -16,15 +16,16 @@
   ],
   "managedLint": {
     "exclude": [
-      "src/app/(payload)/**",
-      "src/payload-types.ts",
-      "src/server/cms/migrations/**",
       "src/ui/components/**"
     ],
     "routes": [
       {
         "config": "oxlint.config.ts",
         "inputs": [
+          ".agents/lint/oxlint/anti-slop/index.mjs",
+          ".agents/lint/oxlint/anti-slop/scopes/root.mjs",
+          ".agents/lint/oxlint/frontend-layers/index.mjs",
+          ".agents/lint/oxlint/frontend-layers/scopes/root.mjs",
           ".devpunks/settings.json",
           ".devpunks/specs/lint/selection.json",
           "bun.lock",
@@ -35,8 +36,6 @@
           "package.json",
           "pnpm-lock.yaml",
           "pnpm-workspace.yaml",
-          "tools/oxlint/anti-slop/index.mjs",
-          "tools/oxlint/frontend-layers/index.mjs",
           "yarn.lock"
         ],
         "maxWarnings": 0,
@@ -59,13 +58,15 @@
     "@punks/lints",
     "@typescript-eslint/utils",
     "eslint",
+    "eslint-plugin-jest",
     "eslint-plugin-react-you-might-not-need-an-effect",
     "oxfmt",
     "oxlint",
-    "oxlint-tsgolint",
+    "tsrs",
     "ultracite"
   ],
   "selectedAssetIds": [
+    "bun-test-core",
     "effect-edge",
     "effect-no-barrel-imports",
     "effect-tsgo-recommended",
@@ -83,6 +84,7 @@
   ],
   "selectedAssetsByScope": {
     ".": [
+      "bun-test-core",
       "effect-edge",
       "effect-no-barrel-imports",
       "effect-tsgo-recommended",

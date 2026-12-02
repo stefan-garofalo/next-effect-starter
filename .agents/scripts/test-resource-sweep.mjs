@@ -1,16 +1,26 @@
 #!/usr/bin/env node
 
-// Removes only proven orphans among labeled test containers (#292). A test that starts a container labels it
-// `hi.test-resource=true` and `hi.owner-pid=<test process pid>`. Exited labeled containers are removed; any
-// other labeled container only when its owner PID is dead on this machine. Unlabeled containers are never
+// Removes only proven orphans among labeled test containers (#292, #325). A test that starts a container labels
+// it `hi.test-resource=true` and records its owner next to it:
+//   hi.owner-pid=<test process pid>
+//   hi.owner-host=<os.hostname(); shell: $(hostname)>
+//   hi.owner-pidns=<Linux: target of `readlink /proc/self/ns/pid`, e.g. pid:[4026531836]; omitted without /proc>
+// Exited and dead labeled containers are removed. A running labeled container is removed only when its owner is
+// proven to be this host and PID namespace (equal host; equal pidns, or both absent) and its owner PID is dead
+// here. A remote or shared Docker daemon lists containers whose owner PID means nothing on this machine, so
+// any other running container, or one without `hi.owner-host`, is kept. Unlabeled containers are never
 // touched. Missing Docker never fails: a session-end hook runs this with `--detach`.
 //
 //   node .agents/scripts/test-resource-sweep.mjs [--dry-run] [--detach]
 
 import { spawn, spawnSync } from "node:child_process";
+import { readlinkSync } from "node:fs";
+import os from "node:os";
 
 const resourceLabel = "hi.test-resource";
 const ownerLabel = "hi.owner-pid";
+const hostLabel = "hi.owner-host";
+const pidnsLabel = "hi.owner-pidns";
 const dockerTimeoutMs = 30_000;
 
 const docker = (args) =>
@@ -42,13 +52,26 @@ const isAlive = (pid) => {
   }
 };
 
+/** This process's PID namespace label, or none where `/proc` does not expose one (macOS, Windows). */
+const localPidns = () => {
+  try {
+    return { [pidnsLabel]: readlinkSync("/proc/self/ns/pid") };
+  } catch {
+    return {};
+  }
+};
+
 /** The reason a container is a proven orphan, or `undefined` to keep it. */
-const orphanReason = (state, labels) => {
+const orphanReason = (state, labels, local) => {
   if (state === "exited" || state === "dead") {
     return state;
   }
+  // An owner PID means something only in the host and PID namespace that recorded it. The local host is always
+  // a string, so a missing `hi.owner-host` never matches.
+  const ownedHere =
+    labels[hostLabel] === local[hostLabel] && labels[pidnsLabel] === local[pidnsLabel];
   const pid = Number(labels[ownerLabel]);
-  return Number.isSafeInteger(pid) && pid > 0 && !isAlive(pid)
+  return ownedHere && Number.isSafeInteger(pid) && pid > 0 && !isAlive(pid)
     ? `owner pid ${pid} is dead`
     : undefined;
 };
@@ -72,6 +95,7 @@ function sweep(dryRun) {
     return 0;
   }
 
+  const local = { [hostLabel]: os.hostname(), ...localPidns() };
   let [removed, kept, failed] = [0, 0, 0];
   for (const line of listing.stdout.split("\n").filter((row) => row.trim() !== "")) {
     const { ID: id, Labels, Names: name, State: state } = JSON.parse(line);
@@ -80,7 +104,7 @@ function sweep(dryRun) {
     if (labels[resourceLabel] !== "true") {
       continue;
     }
-    const reason = orphanReason(state, labels);
+    const reason = orphanReason(state, labels, local);
     if (reason === undefined) {
       kept += 1;
       continue;

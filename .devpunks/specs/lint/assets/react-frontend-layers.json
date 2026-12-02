@@ -1,13 +1,10 @@
 {
   "description": "First-party frontend-domain-structure rules enforcing the layer model: routes, composition, features, entities, modules, integrations, ui.",
   "id": "react-frontend-layers",
-  "ignorePatterns": [
-    "tools/oxlint/frontend-layers/**"
-  ],
   "jsPlugins": [
     {
       "name": "frontend-layers",
-      "specifier": "./tools/oxlint/frontend-layers/index.mjs"
+      "specifier": "./.agents/lint/oxlint/frontend-layers/index.mjs"
     }
   ],
   "oxlintPresets": [],
@@ -16,7 +13,7 @@
     "@oxlint/plugins"
   ],
   "requiredDevDependencyVersions": {
-    "@oxlint/plugins": "1.90.0"
+    "@oxlint/plugins": "1.95.0"
   },
   "rules": {
     "frontend-layers/composition-shape": "error",

@@ -1,7 +1,7 @@
-import type { Page } from "@/payload-types";
+import type { PageBlock } from "@/server/pages";
 
-export type PageDoc = Page;
-export type AnyBlock = NonNullable<Page["blocks"]>[number];
+export type { PageDoc } from "@/server/pages";
+export type AnyBlock = PageBlock;
 export type BlockType = AnyBlock["blockType"];
 export type BlockByType<T extends BlockType> = Extract<AnyBlock, { blockType: T }>;
 

@@ -27,10 +27,6 @@ interface PageBlocksProps {
 
 // A page is its blocks, top to bottom.
 export const PageBlocks = ({ page }: PageBlocksProps) =>
-  (page.blocks ?? []).map((block, index) => (
-    <RenderBlock
-      block={block}
-      first={index === 0}
-      key={block.id ?? `${block.blockType}-${index}`}
-    />
+  page.blocks.map((block, index) => (
+    <RenderBlock block={block} first={index === 0} key={`${block.blockType}-${index}`} />
   ));

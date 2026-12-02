@@ -7,7 +7,7 @@
 The required-inner-skills list in canonical [SKILL.md](SKILL.md) is authoritative and includes `$show-me`.
 Execute every listed skill; keep this reference focused on sequencing and disclosed rules.
 
-- `opensrc` provides source context for installed or external packages
+- `$opensrc` provides source context for installed or external packages
 - scoped `AGENTS.md` files provide per-path skill requirements through one final
   `## Skills` table with `Skill | Exact trigger`; select matching non-phase rows
   and open each selected installed skill's `SKILL.md`, which remains workflow
@@ -17,6 +17,8 @@ Execute every listed skill; keep this reference focused on sequencing and disclo
 ## Graph map
 
 1. Read current repo state and derive as much context as possible before asking.
+   Inside AFK `delivery-phase`, each remaining question becomes an
+   [Autonomous Decision](../delivery-phase/SKILL.md#afk); ask the user nothing.
 2. Reduce ambiguity before task synthesis:
    - see [references/grill-ambiguity.md](references/grill-ambiguity.md)
 3. Classify architecture applicability and persist convergence views when required:

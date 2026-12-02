@@ -12,13 +12,13 @@
   "plugins": [],
   "requiredDevDependencies": [
     "@effect/tsgo",
-    "oxlint-tsgolint"
+    "tsrs"
   ],
   "requiredDevDependencyVersions": {
-    "@effect/tsgo": "0.67.0",
-    "oxfmt": "0.72.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "@effect/tsgo": "0.74.1",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.95.0",
+    "tsrs": "7.1.0-beta.tsrs5",
     "ultracite": "7.12.4"
   },
   "rules": {

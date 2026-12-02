@@ -44,7 +44,9 @@ For the accepted in-scope branches require:
 - closed decisions, explicit shared-understanding confirmation, grounded
   technical branches, and no unanswered material question or open decision;
   percentages, timestamps, a candidate, or an `answered` label alone do not prove
-  closure;
+  closure. Inside AFK `delivery-phase`, a confirmation and closure recorded as
+  [Autonomous Decisions](../../delivery-phase/SKILL.md#afk) in the grill log
+  Closure section is explicit;
 - matching current status, durable decisions, glossary terms, relationships,
   axioms, and explicit supersession; preserve stable `Q<N>` IDs and distinguish
   superseding entries by their anchors;
@@ -62,6 +64,8 @@ observed current behavior or accepted design; neither proves the other.
 
 Track source disposition truthfully: `accepted`, `superseded`, `parked`, or
 `unknown`. A candidate is `unknown` acceptance, never accepted by the compiler.
+A grill log entry with `Source: autonomous decision` is `accepted`; keep its
+in-bounds or out-of-bounds mark and its `Evidence:` beside the decision.
 Preserve explicit replacement links for superseded decisions. A missing version
 or rationale that was never provided is `not recorded`, not an invented value
 or automatic blocker. Required missing evidence, contradictions, or a newly
@@ -152,8 +156,9 @@ routes. Route decisions and contradictions to `requirements-phase` /
 `requirements-grill`, each decision gap with the Altitude (L1 Outcome, L2 Shape,
 or L3 Modules) of the question it implies; request targeted evidence through
 that phase when needed.
-A Model violation from the Model step is a decision gap: list the failed
-invariant or property, the Model path and the full `tsprover` trace, at L2 Shape.
+A failed Claim of a to-be Model from the Model step is a decision gap: list the
+Claim name, the Model path and the Trace Diagram from the Model Runner report,
+at L2 Shape.
 Do not interview, fill gaps with defaults, or publish a partial replacement.
 
 A retention failure also returns `architecture-not-ready`, naming the failed
@@ -163,8 +168,9 @@ changes and any previously verified artifact identity.
 
 ## Retention and handoff
 
-1. Persist the complete architecture and required planning-surface bookkeeping in
-   a dedicated commit limited to those paths. Inspect the staged diff; preserve
+1. Persist the complete architecture, its `models/` Models and Lead Ledgers, and
+   required planning-surface bookkeeping in a dedicated commit limited to those
+   paths. Inspect the staged diff; preserve
    unrelated edits and staging. Include all final visual content before commit.
 2. Push or retain that commit through the repository-approved remote mechanism.
    Verify the retained remote ref contains the commit. Construct an immutable

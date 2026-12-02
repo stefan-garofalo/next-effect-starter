@@ -6,7 +6,7 @@ import type { PageHit, PageSource } from "@/entities/page";
 import { PageSearchError } from "@/entities/page";
 import { siteSearchMachine } from "./machine";
 
-const ABOUT: PageHit = { id: 1, title: "About", slug: "about" };
+const ABOUT: PageHit = { title: "About", slug: "about" };
 
 interface FakeSource extends PageSource {
   terms: string[];

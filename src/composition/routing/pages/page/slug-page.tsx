@@ -7,10 +7,8 @@ interface SlugPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Every published page is prerendered (/about, /contact…). A page published
-// after the build is generated on its first request, then served static;
-// Payload hooks invalidate its tags, so only the touched pages regenerate.
-// "/home" redirects to "/" in next.config.ts.
+// Every page is prerendered (/about, /contact…); an unknown slug renders the
+// 404 page. "/home" redirects to "/" in next.config.ts.
 export const generateSlugParams = async (): Promise<{ slug: string }[]> => {
   const pages = await getPublishedPages();
   return atLeastOneSlug(pages.flatMap((page) => (page.slug === HOME_SLUG ? [] : [page.slug])));

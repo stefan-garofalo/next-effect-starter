@@ -8,7 +8,7 @@ import { Button } from "@/ui/components/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/ui/components/sheet";
 
 interface MobileMenuProps {
-  links: NavLink[];
+  links: readonly NavLink[];
   labels: Dictionary["common"]["menu"];
 }
 

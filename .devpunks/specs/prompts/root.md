@@ -36,6 +36,7 @@ Invariants:
 - Runtime failures, crashes, broken local flows, and production-like symptoms route to `debugging-phase`.
 - Review requests, branch reviews, and PR reviews route to `review-phase`.
 - Docs or knowledge updates after proven changes route to `docs-ingest-phase`.
+- Retrospectives whose findings go to the backlog as Bug or Fog tickets route to `retro-phase`.
 - Readonly investigation that splits across independent surfaces or hypotheses routes to `parallel-research`.
 - Route only to entrypoints listed under "Available workflow entrypoints" below.
 

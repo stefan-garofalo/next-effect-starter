@@ -18,11 +18,14 @@
     "plugins": [
       {
         "name": "next"
+      },
+      {
+        "name": "@effect/language-service",
+        "ignoreEffectWarningsInTscExitCode": true
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@payload-config": ["./src/payload.config.ts"]
+      "@/*": ["./src/*"]
     },
     "target": "ESNext",
     "strictNullChecks": true,
@@ -45,7 +48,6 @@
     ".cursor",
     ".devpunks",
     ".opencode",
-    "src/server/cms/migrations/**/*.ts",
     "node_modules",
     "wiki"
   ]

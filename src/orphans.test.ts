@@ -8,9 +8,9 @@ import { describe, expect, it } from "vitest";
 // by the CLI ahead of use, and the Next build drops unused files.
 
 const SRC = import.meta.dirname;
-const GUARDED = ["composition", "features", "entities", "modules", "integrations", "ui"].map(
-  (dir) => path.join(SRC, dir),
-);
+const GUARDED = ["composition", "features", "entities", "modules", "integrations", "ui"]
+  .map((dir) => path.join(SRC, dir))
+  .filter((dir) => existsSync(dir));
 const LIBRARY = path.join(SRC, "ui/components");
 const SOURCE = /\.(?:ts|tsx|js|mjs)$/u;
 const TEST = /\.test\.tsx?$/u;

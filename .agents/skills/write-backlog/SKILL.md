@@ -1,6 +1,6 @@
 ---
 name: write-backlog
-description: Reconcile or materialize a coherent Linear or GitHub product backlog from accepted Finder, project-initialization, Normalization, planning, or delivery intent.
+description: Reconcile or materialize a coherent Linear or GitHub product backlog from accepted Finder, project-initialization, Normalization, planning, or delivery intent, or write one Bug ticket.
 ---
 
 # Write Backlog
@@ -34,6 +34,7 @@ silently renaming them.
 4. Load exactly one semantic branch:
    - [initialize or reconstruct a backlog](references/backlog-initialization.md)
    - [ensure Fog, Grilling, or Research/Prototype intake](references/fog-intake.md)
+   - [write one Bug ticket](references/bug-intake.md)
    - [project Business evidence to the Initiative ceiling](references/business-projection.md)
    - [project Functional evidence to the Epic ceiling](references/functional-projection.md)
    - [derive delivery structure from an immutable specification](references/technical-projection.md)
@@ -49,8 +50,12 @@ silently renaming them.
    milestone movement, duplicate closure, merge, split, reparenting,
    reorganization, and divergent-topology repair are structural changes: the
    invocation plus accepted evidence authorizes them. Ambiguity, conflict, or
-   missing authority still stops with zero writes. Completion means every
-   structural change is previewed and recorded for the return envelope.
+   missing authority still stops with zero writes. Return each gap with its
+   candidates. Inside AFK `delivery-phase`, the caller settles ambiguity or
+   conflict as an [Autonomous Decision](../delivery-phase/SKILL.md#afk),
+   out-of-bounds when it changes accepted scope or hierarchy, persists it and
+   invokes again; only missing provider access stays blocked. Completion means
+   every structural change is previewed and recorded for the return envelope.
 7. Write every ticket title, body, and preview the user reads through
    `$wait-what`, preserving accepted meaning.
 8. Select exactly one adapter from `backlogProvider`:
@@ -79,6 +84,7 @@ Product/Backlog Root
                 └── Task [same V* + blockers when derived]
 
 Fog ──provenance/enrichment──> Product Area | Initiative | Epic | Story | Task
+Bug ──lateral, no parent──> triage in its Bug Run
 ```
 
 - Business Finder projection stops at Product Area and Initiative.
@@ -94,6 +100,9 @@ Fog ──provenance/enrichment──> Product Area | Initiative | Epic | Story 
   iterations.
 - Blockers, rather than list or milestone order, define precedence. Validate
   the complete reachable graph before mutation.
+- A Bug ticket is written blindly from the
+  [Bug issue template](assets/templates/bug-issue.md); its Bug Run's triage
+  places it.
 - Fog is lateral provenance, never a hierarchy parent. Historical staged
   tickets remain unchanged unless a separately authorized operation targets an
   exact ticket.

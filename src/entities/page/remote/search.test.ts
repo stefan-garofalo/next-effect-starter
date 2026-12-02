@@ -20,13 +20,13 @@ const answering = (answer: Answer) => {
 };
 
 describe(makeRemotePageSource, () => {
-  it("asks Payload for matching titles and decodes the hits", async () => {
-    const api = answering({ body: { docs: [{ id: 1, title: "About", slug: "about" }] } });
+  it("asks the search route for matching titles and decodes the hits", async () => {
+    const api = answering({ body: { hits: [{ title: "About", slug: "about" }] } });
     await expect(Effect.runPromise(api.source.search("ab"))).resolves.toStrictEqual([
-      { id: 1, title: "About", slug: "about" },
+      { title: "About", slug: "about" },
     ]);
-    expect(api.urls[0]?.pathname).toBe("/api/pages");
-    expect(api.urls[0]?.searchParams.get("where[title][like]")).toBe("ab");
+    expect(api.urls[0]?.pathname).toBe("/api/pages/search");
+    expect(api.urls[0]?.searchParams.get("q")).toBe("ab");
   });
 
   it("fails with reason request and the status on an HTTP error", async () => {
@@ -36,7 +36,7 @@ describe(makeRemotePageSource, () => {
   });
 
   it("fails with reason decode on an unexpected body", async () => {
-    const api = answering({ body: { docs: [{ id: "x" }] } });
+    const api = answering({ body: { hits: [{ title: 1 }] } });
     const error = await Effect.runPromise(Effect.flip(api.source.search("ab")));
     expect(error).toMatchObject({ _tag: "PageSearchError", reason: "decode" });
   });

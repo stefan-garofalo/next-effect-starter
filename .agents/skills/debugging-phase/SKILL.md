@@ -1,119 +1,100 @@
 ---
 name: debugging-phase
 description: >-
-  Runs a standalone runtime-evidence debugging phase, or a scoped debugging
-  phase inside delivery when validation or review finds runtime failure. Use
-  when the user reports broken behavior, failing smoke checks, logs,
-  recordings, runtime symptoms, or asks to debug a delivery-scoped failure.
+  Triages and fixes Bugs with runtime evidence. Use for a Bug ticket or Bug
+  Run, for broken behavior, failing smoke checks, logs, recordings or runtime
+  symptoms, or when delivery-phase or review-phase finds a runtime failure.
 ---
 
 # Debugging Phase
 
-## Contract
+`debugging-phase` is a graph-based phase. It triages a Bug first, then takes
+one route; its fix path reproduces, proves a cause, fixes and verifies with
+runtime evidence.
 
-- **Role:** public runtime-evidence phase
-- **Entrypoint type:** standalone public skill, or inner phase of `delivery-phase`
-- **Standalone inputs:** user-reported broken behavior, failing smoke checks, logs, recordings, runtime symptoms
-- **Delivery-internal inputs:** `implement-spec` validation failure or `review-phase` runtime failure
-- **Wraps:** `$verify-behavior`, `$debug-agent`, optional readonly `$parallel-research`, bounded fixes, focused tests or scenario reruns, review handoff
-- **Owns:** evidence matrices, cited log references, hypothesis status, fix verification
-- **Exit conditions:** bug fixed, concrete blocker proven, or `human_steering_required`
+## Quick Start
 
-## Use When
+1. Classify the entry below.
+2. Read [phases/router.md](phases/router.md) and select one gate or outcome
+   from current evidence.
+3. Load only the selected gate from `phases/`. Complete it and write its
+   record.
+4. Re-enter the router. Stop at a terminal or blocked outcome.
 
-- Runtime behavior is broken, flaky, slow, or inconsistent.
-- Smoke checks, browser checks, CLI checks, recordings, or logs show a failure.
-- A delivery run hits a runtime failure during validation or review.
-- The user asks for evidence-backed debugging instead of code-only inspection.
+## Entry Modes
 
-## Do Not Use When
+- **Bug entry:** the input is a Bug ticket: a Bug Run, or a human who names a
+  Bug. Triage runs first. Every ticket change goes through `$write-backlog`.
+  A Factory Run is known by the land reference that its first message
+  carries.
+- **Standalone:** a runtime symptom with no ticket, on a developer machine.
+  The fix path runs; there is no triage and no ticket write. The run ends by
+  handing the human the `$review-phase` command.
+- **Scoped entry:** `delivery-phase` or `review-phase` calls the phase for a
+  runtime failure inside its scope. The fix path runs inside the caller's
+  scope. It triages nothing, writes no ticket, opens no pull request, and
+  returns the [Debugging Result](references/run-state.md#debugging-result) to
+  the caller.
 
-- The work is pure planning, requirements discovery, or design.
-- The failure is already proven and only needs implementation inside an active spec plan.
-- The request is only static code review with no runtime symptom.
+Bounds: a scoped entry patches only inside the caller's scope; a Bug or
+standalone entry patches only the Bug's scope or the reported behavior. A
+standalone next action beyond these bounds returns `human_steering_required`
+with the evidence and the decision needed.
 
-## Workflow
+## Phase Files
 
-1. **Classify entry.**
-   - Standalone: record the broken behavior, artifact links/paths, reproduction command or manual scenario, expected behavior, and observed behavior.
-   - Delivery-internal: cite the validation or review failure that triggered debugging and the delivery scope it belongs to.
-   - Scan relevant routed learning artifacts for prior bugs, known edge cases, prevention notes, or domain behavior before forming hypotheses.
-2. **Set bounds.**
-   - Define owned files, systems, and scenarios.
-   - For delivery-internal debugging, patch only inside the active delivery scope.
-   - If the next action exceeds these bounds, retain the evidence and required
-     decision; return `human_steering_required` and stop.
-3. **Reproduce visible behavior.**
-   - Before forming hypotheses or starting fix work, run `$verify-behavior` in
-     `reproduce` mode when the reported behavior is visibly exercisable.
-   - Seed the evidence matrix with the reproduction status and cited evidence.
-   - A blocked reproduction is evidence of the blocker, not false confirmation
-     that the failure occurred or disappeared.
-4. **Run `$debug-agent`.**
-   - Build 3-5 hypotheses.
-   - Instrument or inspect with runtime evidence.
-   - Keep an evidence matrix with each hypothesis marked `confirmed`, `rejected`, or `inconclusive`.
-   - Cite log lines, recordings, commands, test output, or scenario evidence for every status.
-   - Test each hypothesis at the cheapest Verification Tier that can decide it:
-     saved receipts and pure helpers first, then a focused reproduction on the
-     Owned Stack. Before another expensive run, state its New Discriminator and
-     confirm the Observation Manifest covers it; when the same observation is
-     missing again, revise the diagnostic plan instead of rerunning; a
-     `PLAN.md` replacement routes to `requirements-phase`. `implement-spec`'s
-     `references/validation-scope.md` owns these rules.
-   - Use `$show-me` to present the evidence matrix before selecting a cause or
-     fix. The visual explains the comparison; cited evidence and statuses remain
-     authoritative.
-5. **Optionally run readonly `$parallel-research`.**
-   - Use for independent hypotheses, unfamiliar subsystems, logs, docs, or prior-art inspection.
-   - Synthesize findings before fixing.
-6. **Fix only proven causes.**
-   - Make the smallest bounded patch that addresses confirmed evidence.
-   - Remove speculative changes from rejected hypotheses.
-   - Keep debug instrumentation until `$debug-agent` Cleanup removes it.
-7. **Verify.**
-   - Rerun the failing smoke check, focused test, browser path, CLI command, or manual scenario.
-   - Record failures outside the reported behavior as unrelated, with evidence;
-     they need no baseline run.
-   - Compare before/after evidence.
-   - When the fixed bug breaks a rule that matches a
-     [Property Pattern](../tdd/properties.md#property-patterns), the fix adds a
-     property whose [Sensitivity Proof](../tdd/sensitivity.md) reverts the fix
-     as the Mutant. In delivery-internal mode, the rule also gets a
-     [Spec Invariant](../create-spec/assets/SPEC-TEMPLATE.md) row in `SPEC.md`;
-     a standalone fix stops at the property.
-   - Hand off review by entry mode:
-     - Delivery-internal: return the repair to `delivery-phase` for Focused
-       Repair Validation; this phase opens no review pass.
-     - Standalone: hand the human the `$review-phase <commit-or-range>`
-       command naming the commit or `base..head` range that holds the fix.
-8. **Exit.**
-   - Before any exit report, run the test-resource sweep from
-     `implement-spec`'s `references/validation-scope.md`. It removes only
-     orphans, so a delivery's Owned Stack stays up.
-   - Fixed: report cause, patch, verification, and residual risk.
-   - Blocked: report the concrete blocker and the missing artifact/access/action.
-   - Human steering: return `human_steering_required` with the retained decision record.
+- [phases/router.md](phases/router.md): select one gate or outcome.
+- [phases/triage.md](phases/triage.md): blind research, State Inventory,
+  linked work, one route.
+- [phases/close.md](phases/close.md): close or attach a Bug.
+- [phases/answer.md](phases/answer.md): answer a question and close.
+- [phases/escalate.md](phases/escalate.md): a Fog and a human-needed
+  notification.
+- [phases/reproduce.md](phases/reproduce.md): make the failure visible.
+- [phases/diagnose.md](phases/diagnose.md): prove one cause.
+- [phases/fix.md](phases/fix.md): fix the proven cause and verify.
+- [phases/ship.md](phases/ship.md): pull request, merge, verify on the
+  Environment Target.
+
+`references/` holds the shared material that gates point to:
+[run state](references/run-state.md) (run dir, records, Debugging Handoff,
+Debugging Result), [escalation criteria](references/escalation-criteria.md)
+(shared with `retro-phase`), the
+[State Inventory](references/state-inventory.md) and the
+[State Bug path](references/state-bug.md). `graph.json` is generated from the
+router and gates by `write-graph-based-skills`.
+
+## Inside AFK Delivery
+
+A scoped entry inside AFK `delivery-phase` settles every pending question or
+human decision as an
+[Autonomous Decision](../delivery-phase/SKILL.md#afk) and records it in the
+Phase Result's `changed_facts`.
+
+- **Next action exceeds bounds:** take an out-of-bounds Autonomous Decision
+  and continue.
+- **Blocker other than access:** take an Autonomous Decision per delivery's
+  [failure continuity](../delivery-phase/references/failure-continuity.md):
+  another approach, debt capture or a narrower scope.
+- **`human_steering_required`:** return it only for missing access
+  (credentials, permissions or an unreachable provider), with the
+  missing-access record.
+- **`$debug-agent` (vendored; apply these instead of its user steps):** write
+  and run the reproduction yourself (`$verify-behavior` `reproduce` on the
+  Owned Stack, or a script); rerun it yourself to verify; read the log after
+  your own run and rerun on an empty log; report a logging server that fails
+  to start to the caller as the exact blocker. Ask the user nothing.
+
+A Bug entry decides the same way: a question that the evidence cannot settle
+selects the `product_decision` route.
 
 ## Parallel Rules
 
-`debugging-phase` may run with `parallel: true` or `parallel: false`.
-
-- `parallel: false`: one thread owns hypotheses, instrumentation, fix, verification, and review handoff.
-- `parallel: true`: fan out readonly research for independent hypotheses only.
-- Disjoint worker fixes are allowed only after the cause is proven and file ownership is explicit.
-- Never let parallel workers make speculative fixes against unproven hypotheses.
-- Merge worker findings into one evidence matrix before deciding on a patch.
-- In delivery-internal mode, parallel workers must stay inside the delivery scope unless assigned readonly investigation.
-
-## Output Contract
-
-Return a concise debugging report with:
-
-- **Mode:** standalone or delivery-internal; `parallel: true|false`
-- **Input artifacts:** reports, logs, recordings, checks, or symptoms used
-- **Evidence matrix:** hypotheses, status, and cited evidence
-- **Root cause:** confirmed cause or why none is proven
-- **Changes:** bounded patch summary, or none if blocked/out of scope
-- **Verification:** commands/scenarios rerun and result
-- **Exit:** fixed, blocked, or `human_steering_required`
+- Readonly research may fan out over independent hypotheses or areas; blind
+  research lanes never see the ticket.
+- Disjoint worker fixes are allowed only after the cause is proven and file
+  ownership is explicit. A speculative fix against an unproven hypothesis is
+  never allowed.
+- Merge every worker finding into the one evidence matrix before a patch.
+- In a scoped entry, parallel workers stay inside the caller's scope unless
+  they only read.

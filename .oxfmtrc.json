@@ -2,9 +2,7 @@
   "ignorePatterns": [
     "**/oxlint.config.ts",
     "**/tools/oxlint/**",
-    "src/app/(payload)/**",
-    "src/payload-types.ts",
-    "src/server/cms/migrations/**",
-    "src/ui/components/**"
+    "src/ui/components/**",
+    ".agents/lint/oxlint/**"
   ]
 }

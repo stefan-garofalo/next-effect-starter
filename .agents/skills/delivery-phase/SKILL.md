@@ -1,6 +1,6 @@
 ---
 name: delivery-phase
-description: Human-invoked router for a scoped delivery goal using current artifacts and evidence.
+description: Human-invoked AFK router for a scoped delivery goal using current artifacts and evidence.
 disable-model-invocation: true
 ---
 
@@ -11,13 +11,66 @@ disable-model-invocation: true
 `delivery-phase` is a reusable phase router.
 
 1. Read [phases/router.md](phases/router.md).
-2. Inspect only enough issue, architecture, spec, plan, notes, diff, Pass Report, durable
-   handoff, validation, and docs state to choose the current gate.
+2. Inspect only enough issue, architecture, spec, plan, notes, diff, Pass Report,
+   [Delivery Handoff file](references/phase-handoff.md#delivery-handoff-file),
+   validation, and docs state to choose the current gate.
 3. If approved artifact links or UI Evidence links are present, carry them as routing evidence.
 4. Load exactly one phase file from `phases/`.
-5. Complete that phase and write its outcome. Full delivery re-enters routing immediately; other modes stop at their selected boundary.
+5. Complete that phase and write its Phase Result to the Delivery Handoff file. Full delivery re-enters routing immediately; other modes stop at their selected boundary.
 
-Within accepted bounds, full delivery grants its selected inner steps the authority needed to reach closeout. Progressive loading still exposes one phase at a time.
+Full delivery grants its selected inner steps the authority to reach closeout; a step beyond accepted bounds takes an out-of-bounds [Autonomous Decision](#afk). Progressive loading still exposes one phase at a time.
+
+## AFK
+
+`delivery-phase` is an **AFK** phase: the human starts it and is away until
+its stop. Starting it grants the run authority to decide. Every mode, every
+phase file and every inner step it runs, including Requirements Phase,
+`implement-spec`, `debugging-phase` and their workers, settles each pending
+user question as an **Autonomous Decision**:
+
+1. Choose the recommended answer from current artifacts and evidence.
+2. Mark it **out-of-bounds** when it changes accepted requirements or scope,
+   weakens a gate, substantially redesigns implementation, or replaces a
+   decision any delivery file or inner step reserves for the human
+   (`human_steering_required`, `review_budget_exhausted`, human direction).
+   Mark every other decision in-bounds.
+3. Record the question, the answer, the evidence and the mark in the Phase
+   Result's `changed_facts` and in the Delivery Handoff's
+   `autonomous_decisions`.
+4. For an out-of-bounds decision, post one thread message at once that opens
+   with `⚠️ AUTONOMOUS DECISION OUTSIDE ACCEPTED BOUNDS` and states the
+   question, the answer, the evidence and how to reverse it.
+5. Continue.
+
+Every report the human reads opens with the full Autonomous Decisions list,
+out-of-bounds first: the closeout report, every stop report and the PR body's
+[Autonomous Decisions Block](phases/closeout.md#autonomous-decisions-block).
+This rule outranks any vendored inner skill (such as `$grilling`, `$tdd`,
+`$swarm-planner`, `$debug-agent`, `$domain-modeling`, `$verify-behavior`)
+that would ask, wait or stop; the calling skill maps each such point. Never
+call `AskUserQuestion`, `request_user_input` or any other question tool during
+delivery. Only missing access that no decision can
+grant, such as credentials, permissions or an unreachable provider, selects
+[human steering](phases/human-steering.md).
+
+## Orchestrated Track
+
+When the brief names an Orchestrator thread, this run is a **Track** of an
+open `$orchestrator-phase`. AFK holds unchanged; three things change:
+
+1. **Report up.** Send one line to the Orchestrator thread at each state
+   change: every out-of-bounds Autonomous Decision, every stop report and the
+   closeout exit. Send state changes only, never acks.
+2. **Ready, not merge.** When PR Watch reports `mergeable` for the current
+   head, closeout sends `ready <PR URL> @ <head commit>` to the Orchestrator
+   and requests no merge review from the human. The Orchestrator merges while
+   its phase is open; delivery still never merges. A new head sends a new
+   `ready` line.
+3. **Whole brief.** The brief's scope is the goal, even when it orders
+   several steps (a hotfix, then the full PR). When one step reaches
+   closeout, route to the next step in the same turn. The turn ends only at
+   a [Stop Condition](#stop-conditions) or when every remaining step waits on
+   the Orchestrator, a reply or access; the last line names what it waits on.
 
 ## Entry Modes
 
@@ -34,7 +87,7 @@ Within accepted bounds, full delivery grants its selected inner steps the author
 - [phases/review.md](phases/review.md): prepare the explicit review handoff or
   route findings from a Pass Report.
 - [phases/debug.md](phases/debug.md): investigate runtime-evidence failures.
-- [phases/human-steering.md](phases/human-steering.md): return a scope or authority boundary for human steering.
+- [phases/human-steering.md](phases/human-steering.md): stop for missing access that no Autonomous Decision can grant.
 - [phases/docs-ingest.md](phases/docs-ingest.md): ingest docs-affecting changes or record a no-op.
 - [phases/closeout.md](phases/closeout.md): finish tracker, PR, validation, and final report state; watch the open PR until it reports.
 
@@ -52,13 +105,15 @@ Within accepted bounds, full delivery grants its selected inner steps the author
 - Design-Owned UI Code from a `design-phase` promote commit is accepted input.
   Delivery adds logic, data, and the rest of the requirement to it. A change to a
   design-owned file is a defect fix only, recorded in the Phase Result.
-- Full Delivery continues within accepted bounds. Other modes emit one common
-  Phase Result and stop at their requested boundary.
+- Full Delivery continues to closeout and takes an out-of-bounds Autonomous
+  Decision at each bound. Other modes emit one common Phase Result and stop at
+  their requested boundary.
 - [references/context-continuity.md](references/context-continuity.md) owns
   Context Pointers, disposable packets, common Phase Results and legacy recovery.
 - [references/phase-handoff.md](references/phase-handoff.md) owns durable delivery
-  state and compact Delivery Handoff; [phases/review.md](phases/review.md) alone
-  owns delivery review transitions and the two-completed-pass policy.
+  state, the compact Delivery Handoff and its file
+  `.devpunks/delivery/<goal>/handoff.md`; [phases/review.md](phases/review.md)
+  alone owns delivery review transitions and the two-completed-pass policy.
 - Write every message the user reads, including relayed subagent reports,
   through `$wait-what`.
 - Failed-task and repair evidence selects
@@ -68,5 +123,5 @@ Within accepted bounds, full delivery grants its selected inner steps the author
 
 - User explicitly requested a HITL checkpoint or one-phase mode and its resumable state was written.
 - Router reaches closeout and final evidence is reported.
-- Scope is ambiguous, stale, contradictory, or blocked by missing access.
-- `human_steering_required` remains durable while its required decision is unresolved.
+- Required access is missing and no [Autonomous Decision](#afk) can grant it.
+- `human_steering_required` remains durable while its required access is missing.

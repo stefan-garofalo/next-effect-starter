@@ -207,20 +207,21 @@ const verifyPolicyInputs = async (root, route) => {
   );
 };
 
-/** Git's view of an owner: tracked plus untracked-but-not-ignored paths, relative to root.
+/** Git's view of an owner: tracked plus untracked-but-not-ignored paths (tracked only when `HI_COMMIT_GATE=1`), relative to root.
  * @param {string} root @param {string} scope
  * @returns {string[] | null} Null when root is outside a Git work tree or Git is unavailable. */
 const gitFiles = (root, scope) => {
-  const result = spawnSync(
-    "git",
-    ["ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", scope],
-    {
-      cwd: root,
-      encoding: "utf-8",
-      env: { ...process.env, GIT_LITERAL_PATHSPECS: "1", LC_ALL: "C" },
-      maxBuffer: Number.POSITIVE_INFINITY,
-    },
-  );
+  // The Commit Gate checks the commit, and untracked files are not part of it: list only the index.
+  const listing =
+    process.env.HI_COMMIT_GATE === "1"
+      ? ["--cached"]
+      : ["--cached", "--others", "--exclude-standard"];
+  const result = spawnSync("git", ["ls-files", ...listing, "-z", "--", scope], {
+    cwd: root,
+    encoding: "utf-8",
+    env: { ...process.env, GIT_LITERAL_PATHSPECS: "1", LC_ALL: "C" },
+    maxBuffer: Number.POSITIVE_INFINITY,
+  });
   if (field(result.error, "code") === "ENOENT" || result.stderr.includes("not a git repository")) {
     return null;
   }
@@ -552,8 +553,11 @@ const resolveRoutes = async ({ root, settings, selection, paths, scope }) => {
       "Managed lint selection is stale or invalid; run hi update after selecting scopes.",
     );
   }
+  // A scoped request resolves only its own owner: other owners' files never reach its command.
   const owners = await Promise.all(
-    artifact.routes.map(async (route) => await resolveOwner(root, route, scopes, exclude)),
+    artifact.routes
+      .filter((route) => scope === undefined || route.scope === scope)
+      .map(async (route) => await resolveOwner(root, route, scopes, exclude)),
   );
   const routes = owners.map((owner) => owner.route);
   const requested = paths ?? owners.flatMap((owner) => owner.files);
@@ -637,7 +641,8 @@ const effectTsgoAtLeast = (version, minimum) => {
 /**
  * Resolve the local Oxlint. When `@effect/tsgo` ships the proxy, run Oxlint through it, so Effect
  * rules need no patched `node_modules`.
- * A `tsrs` route runs the type-aware rules on tsrs (`--tsrs-lint`, 0.67.0+) instead of tsgolint.
+ * A `tsrs` route (the default for Effect tsgo scopes) runs the type-aware rules on tsrs (`--tsrs-lint`, 0.67.0+)
+ * instead of tsgolint.
  * @param {string} root @param {string} cwd @param {"tsrs" | undefined} typeAwareBackend
  * @returns {Promise<{executable: string, prefix: string[], version: string}>} The executable, its leading arguments, and the Oxlint version.
  */
@@ -652,7 +657,7 @@ const resolveTool = async (root, cwd, typeAwareBackend) => {
   if (typeAwareBackend === "tsrs") {
     if (proxy === undefined || !effectTsgoAtLeast(proxy.version, 67)) {
       throw new Error(
-        `lint.typeAwareBackend "tsrs" needs @effect/tsgo 0.67.0 or later for ${cwd}; install it, or remove lint.typeAwareBackend from .devpunks/settings.json and run hi update.`,
+        `The tsrs type-aware backend needs @effect/tsgo 0.67.0 or later for ${cwd}; install it, or set lint.typeAwareBackend to "tsgolint" in .devpunks/settings.json, install oxlint-tsgolint, and run hi update.`,
       );
     }
     return {

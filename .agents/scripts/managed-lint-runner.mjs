@@ -2,7 +2,8 @@
 /// <reference types="node" />
 import { closeSync, mkdtempSync, openSync, readFileSync, rmSync } from "node:fs";
 import { readFile, access } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import os from "node:os";
 import path from "node:path";
 import { resolveManagedLint, buildManagedLintCommand } from "./managed-lint.mjs";
@@ -33,12 +34,14 @@ const readJson = async (file, missingValue = null) => {
     throw error;
   }
 };
+/** @param {string} root @returns {Promise<unknown>} The Project settings, or `{}` when absent. */
+const readSettings = async (root) => await readJson(path.join(root, ".devpunks/settings.json"), {});
 /** @param {string} root @param {readonly string[]} [paths] @param {string} [scope] */
 export const loadManagedLint = async (root, paths, scope) =>
   await resolveManagedLint({
     root,
     selection: await readJson(path.join(root, ".devpunks/specs/lint/selection.json")),
-    settings: await readJson(path.join(root, ".devpunks/settings.json"), {}),
+    settings: await readSettings(root),
     ...(paths === undefined ? {} : { paths }),
     ...(scope === undefined ? {} : { scope }),
   });
@@ -60,6 +63,20 @@ const discoverRoot = async (cwd) => {
   }
   return await discoverRoot(parent);
 };
+/** @type {string | null | undefined} The directory of the `node` on PATH, looked up once per process. */
+let nodeDirectory;
+/** @returns {string | null} The directory of the absolute `node` on PATH, or null when there is none. */
+const findNodeDirectory = () => {
+  if (nodeDirectory === undefined) {
+    const node = spawnSync("node", ["--print", "process.execPath"], { encoding: "utf-8" });
+    const nodePath = node.stdout?.trim();
+    nodeDirectory =
+      node.status === 0 && nodePath !== undefined && path.isAbsolute(nodePath)
+        ? path.dirname(nodePath)
+        : null;
+  }
+  return nodeDirectory;
+};
 /** @param {string} root @param {string} cwd @returns {NodeJS.ProcessEnv} */
 export const managedLintEnvironment = (root, cwd) => {
   const bins = [];
@@ -76,10 +93,9 @@ export const managedLintEnvironment = (root, cwd) => {
     current = parent;
   }
   bins.push(path.dirname(process.execPath));
-  const node = spawnSync("node", ["--print", "process.execPath"], { encoding: "utf-8" });
-  const nodePath = node.stdout?.trim();
-  if (node.status === 0 && nodePath !== undefined && path.isAbsolute(nodePath)) {
-    bins.push(path.dirname(nodePath));
+  const node = findNodeDirectory();
+  if (node !== null) {
+    bins.push(node);
   }
   return { ...process.env, PATH: [...new Set(bins)].join(path.delimiter) };
 };
@@ -207,38 +223,82 @@ const argumentBatches = (args) => {
   return batches.length === 0 ? [[...args]] : batches.map((files) => [...fixed, ...files]);
 };
 /**
+ * @typedef {Pick<import("node:child_process").SpawnSyncReturns<Buffer>, "error" | "signal" | "status">} LintProcess
+ * Native process evidence of one Oxlint batch.
+ */
+/**
  * @typedef {object} LintBatch
- * @property {import("node:child_process").SpawnSyncReturns<Buffer>} result - Native process evidence.
+ * @property {LintProcess} result - Native process evidence.
  * @property {ReturnType<typeof readLintOutput>} report - Validated structured output, or null.
  * @property {string} stdout - Complete tool stdout.
  * @property {string} stderr - Complete tool stderr.
  * @property {0 | 1 | 2} code - Clean, findings, or operational failure for this batch.
  */
-/** Run one Oxlint batch with stdout and stderr streamed to files, so no output size can truncate the report.
- * @param {{ command: import("./managed-lint-runner.mjs").ReadyManagedLintCommand, args: readonly string[], env: NodeJS.ProcessEnv, directory: string, index: number }} options - The batch and its scratch directory.
- * @returns {LintBatch} The classified batch.
+/** @typedef {{ stdout: string, stderr: string }} BatchFiles Scratch files that receive one batch's output. */
+/** @typedef {{ command: import("./managed-lint-runner.mjs").ReadyManagedLintCommand, args: readonly string[], env: NodeJS.ProcessEnv }} BatchLaunch */
+/** @param {string} directory @param {number} index @returns {BatchFiles} */
+const batchFiles = (directory, index) => ({
+  stderr: path.join(directory, `${index}.stderr`),
+  stdout: path.join(directory, `${index}.stdout`),
+});
+/**
+ * Open the batch's output files for one launch and close them once it returns. A child keeps its own
+ * copies, so an asynchronous launch may outlive these descriptors.
+ * @template T
+ * @param {BatchFiles} files @param {(stdio: ["ignore", number, number]) => T} launch
+ * @returns {T} The launch's result.
  */
-const runBatch = ({ command, args, env, directory, index }) => {
-  const stdoutFile = path.join(directory, `${index}.stdout`);
-  const stderrFile = path.join(directory, `${index}.stderr`);
-  const stdoutFd = openSync(stdoutFile, "w");
-  const stderrFd = openSync(stderrFile, "w");
-  let result;
+const withOutputFiles = (files, launch) => {
+  const stdout = openSync(files.stdout, "w");
   try {
-    result = spawnSync(command.executable, args, {
-      cwd: command.cwd,
-      env,
-      stdio: ["ignore", stdoutFd, stderrFd],
-    });
+    const stderr = openSync(files.stderr, "w");
+    try {
+      return launch(["ignore", stdout, stderr]);
+    } finally {
+      closeSync(stderr);
+    }
   } finally {
-    closeSync(stdoutFd);
-    closeSync(stderrFd);
+    closeSync(stdout);
   }
-  const stdout = readFileSync(stdoutFile, "utf-8");
-  const stderr = readFileSync(stderrFile, "utf-8");
+};
+/** @param {BatchFiles} files @param {LintProcess} result @returns {LintBatch} The batch classified from its complete output. */
+const classifyBatch = (files, result) => {
+  const stdout = readFileSync(files.stdout, "utf-8");
+  const stderr = readFileSync(files.stderr, "utf-8");
   const report = readLintOutput(stdout);
   const batch = { report, result, stderr, stdout };
   return { ...batch, code: lintExitCode(batch) };
+};
+/** Run one Oxlint batch with stdout and stderr streamed to files, so no output size can truncate the report.
+ * @param {BatchLaunch} launch @param {BatchFiles} files @returns {LintBatch} The classified batch.
+ */
+const runBatchSync = ({ command, args, env }, files) =>
+  classifyBatch(
+    files,
+    withOutputFiles(files, (stdio) =>
+      spawnSync(command.executable, args, { cwd: command.cwd, env, stdio }),
+    ),
+  );
+/** The non-blocking twin of `runBatchSync`.
+ * @param {BatchLaunch} launch @param {BatchFiles} files @returns {Promise<LintBatch>} The classified batch.
+ */
+const runBatch = async ({ command, args, env }, files) => {
+  /** @type {LintProcess} */
+  const result = await withOutputFiles(files, async (stdio) => {
+    const child = spawn(command.executable, args, { cwd: command.cwd, env, stdio });
+    try {
+      const [status, signal] = await once(child, "close");
+      return { error: undefined, signal, status };
+    } catch (error) {
+      // A tool that cannot start emits `error`; spawnSync reports that as status null.
+      return {
+        error: error instanceof Error ? error : new Error(String(error)),
+        signal: null,
+        status: null,
+      };
+    }
+  });
+  return classifyBatch(files, result);
 };
 /**
  * Classify all batches as one owner run: any operational failure wins; otherwise findings when a batch
@@ -265,23 +325,12 @@ const combineBatches = (batches, args) => {
     (limit !== -1 && warnings > Number(args[limit + 1]));
   return { code: found ? 1 : 0, diagnostics, evidence };
 };
-/** @param {import("./managed-lint-runner.mjs").ManagedLintExecutionOptions} options - One resolver-produced command. @returns {import("./managed-lint-runner.mjs").ManagedLintExecution} The classified owner run. */
-export const executeManagedLintCommand = ({ root, command, output = "json" }) => {
-  const env = managedLintEnvironment(root, command.cwd);
-  const directory = mkdtempSync(path.join(os.tmpdir(), "hi-managed-lint-"));
-  /** @type {LintBatch[]} */
-  const batches = [];
-  try {
-    for (const args of argumentBatches(command.args)) {
-      const batch = runBatch({ args, command, directory, env, index: batches.length });
-      batches.push(batch);
-      if (batch.code === 2) {
-        break;
-      }
-    }
-  } finally {
-    rmSync(directory, { force: true, recursive: true });
-  }
+/**
+ * @param {import("./managed-lint-runner.mjs").ManagedLintExecutionOptions} options - One resolver-produced command.
+ * @param {readonly LintBatch[]} batches - Its batches in run order.
+ * @returns {import("./managed-lint-runner.mjs").ManagedLintExecution} The classified owner run.
+ */
+const ownerExecution = ({ command, output = "json" }, batches) => {
   const { code, diagnostics, evidence } = combineBatches(batches, command.args);
   const stderr = batches.map((batch) => batch.stderr).join("");
   const stdout =
@@ -306,8 +355,164 @@ export const executeManagedLintCommand = ({ root, command, output = "json" }) =>
     ...(diagnostics === undefined ? {} : { diagnostics }),
   };
 };
+/** @param {import("./managed-lint-runner.mjs").ManagedLintExecutionOptions} options - One resolver-produced command. @returns {import("./managed-lint-runner.mjs").ManagedLintExecution} The classified owner run. */
+export const executeManagedLintCommand = (options) => {
+  const { root, command } = options;
+  const env = managedLintEnvironment(root, command.cwd);
+  const directory = mkdtempSync(path.join(os.tmpdir(), "hi-managed-lint-"));
+  /** @type {LintBatch[]} */
+  const batches = [];
+  try {
+    for (const args of argumentBatches(command.args)) {
+      const batch = runBatchSync({ args, command, env }, batchFiles(directory, batches.length));
+      batches.push(batch);
+      if (batch.code === 2) {
+        break;
+      }
+    }
+  } finally {
+    rmSync(directory, { force: true, recursive: true });
+  }
+  return ownerExecution(options, batches);
+};
+/** The non-blocking twin of `executeManagedLintCommand`, so several owners can lint at once.
+ * @param {import("./managed-lint-runner.mjs").ManagedLintExecutionOptions} options - One resolver-produced command.
+ * @returns {Promise<import("./managed-lint-runner.mjs").ManagedLintExecution>} The classified owner run.
+ */
+const executeManagedLintCommandAsync = async (options) => {
+  const { root, command } = options;
+  const env = managedLintEnvironment(root, command.cwd);
+  const directory = mkdtempSync(path.join(os.tmpdir(), "hi-managed-lint-"));
+  /** @type {LintBatch[]} */
+  const batches = [];
+  try {
+    for (const args of argumentBatches(command.args)) {
+      // Batches of one owner stay sequential: a failed batch stops the owner.
+      // oxlint-disable-next-line no-await-in-loop
+      const batch = await runBatch({ args, command, env }, batchFiles(directory, batches.length));
+      batches.push(batch);
+      if (batch.code === 2) {
+        break;
+      }
+    }
+  } finally {
+    rmSync(directory, { force: true, recursive: true });
+  }
+  return ownerExecution(options, batches);
+};
+/**
+ * Map items with at most `limit` calls in flight; results keep the input order.
+ * @template T, R
+ * @param {readonly T[]} items @param {number} limit @param {(item: T) => Promise<R>} run
+ * @returns {Promise<R[]>} One result per item, in input order.
+ */
+const mapConcurrent = async (items, limit, run) => {
+  /** @type {R[]} */
+  const results = Array.from({ length: items.length });
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      // oxlint-disable-next-line no-await-in-loop
+      results[index] = await run(items[index]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+};
+/** Environment variable that bounds how many Software Scopes lint at once. */
+const concurrencyVariable = "HI_LINT_CONCURRENCY";
+/** @param {string} value @returns {number | null} A positive integer, or null for any other text. */
+const parseConcurrency = (value) => (/^[1-9]\d*$/u.test(value) ? Number(value) : null);
+/** @returns {number} The machine's available parallelism. */
+const defaultConcurrency = () =>
+  typeof os.availableParallelism === "function" ? os.availableParallelism() : os.cpus().length;
+/** Lines of a failed prepare command's output that its diagnostic keeps. */
+const prepareTailLines = 20;
+/**
+ * Run the Project's `lint.prepare` shell commands (such as `next typegen`) once, in order, from the
+ * root. Their combined output goes to a scratch file, so it cannot corrupt the runner's JSON stdout
+ * or hit a pipe buffer limit; a failure keeps only its tail.
+ * @param {string} root - Repository root.
+ * @param {unknown} settings - The Project settings document.
+ * @returns {import("./managed-lint-runner.mjs").ManagedLintRunResult | null} The failure that stops the run, or null when every command succeeded.
+ */
+const runPrepareCommands = (root, settings) => {
+  const prepare = isRecord(settings) && isRecord(settings.lint) ? settings.lint.prepare : undefined;
+  if (prepare === undefined) {
+    return null;
+  }
+  if (!Array.isArray(prepare) || !prepare.every((command) => typeof command === "string")) {
+    return {
+      code: 2,
+      diagnostics: [
+        ".devpunks/settings.json lint.prepare must be an array of shell command strings.",
+      ],
+      results: [],
+      status: "conflict",
+    };
+  }
+  const env = managedLintEnvironment(root, root);
+  const directory = mkdtempSync(path.join(os.tmpdir(), "hi-lint-prepare-"));
+  const log = path.join(directory, "output");
+  try {
+    for (const command of prepare) {
+      const fd = openSync(log, "w");
+      let result;
+      try {
+        result = spawnSync(command, { cwd: root, env, shell: true, stdio: ["ignore", fd, fd] });
+      } finally {
+        closeSync(fd);
+      }
+      if (result.error === undefined && result.signal === null && result.status === 0) {
+        continue;
+      }
+      let outcome = `exited with status ${String(result.status)}`;
+      if (result.error !== undefined) {
+        outcome = `failed to start (${result.error.message})`;
+      } else if (result.signal !== null) {
+        outcome = `was killed by ${result.signal}`;
+      }
+      const tail = readFileSync(log, "utf-8")
+        .trimEnd()
+        .split(/\r?\n/u)
+        .slice(-prepareTailLines)
+        .join("\n");
+      return {
+        code: 2,
+        diagnostics: [
+          `lint.prepare command \`${command}\` ${outcome}${tail === "" ? "." : `:\n${tail}`}`,
+        ],
+        results: [],
+        status: "operational-failure",
+      };
+    }
+  } finally {
+    rmSync(directory, { force: true, recursive: true });
+  }
+  return null;
+};
 /** @param {import("./managed-lint-runner.mjs").ManagedLintRunOptions} options @returns {Promise<import("./managed-lint-runner.mjs").ManagedLintRunResult>} */
-const executeManagedLint = async ({ root, scope, paths, output = "human" }) => {
+const executeManagedLint = async ({
+  root,
+  scope,
+  paths,
+  output = "human",
+  prepare = true,
+  concurrency,
+}) => {
+  const variable = process.env[concurrencyVariable];
+  const limit =
+    concurrency ??
+    (variable === undefined || variable === "" ? defaultConcurrency() : parseConcurrency(variable));
+  if (limit === null || !Number.isInteger(limit) || limit < 1) {
+    return {
+      code: 2,
+      diagnostics: [`${concurrencyVariable} and --concurrency must be a positive integer.`],
+      status: "conflict",
+    };
+  }
   let resolution = await loadManagedLint(root, paths, scope);
   if (resolution.status === "disabled") {
     return { code: 0, results: [], status: "clean" };
@@ -315,8 +520,9 @@ const executeManagedLint = async ({ root, scope, paths, output = "human" }) => {
   if (resolution.status !== "ready") {
     return { ...resolution, code: 2 };
   }
-  if (resolution.routes.some((route) => route.triggered)) {
-    const complete = await loadManagedLint(root);
+  // A triggered route lints its whole owner. Without paths, every route already holds its whole owner.
+  if (paths !== undefined && resolution.routes.some((route) => route.triggered)) {
+    const complete = await loadManagedLint(root, undefined, scope);
     if (complete.status !== "ready") {
       return { ...complete, code: 2 };
     }
@@ -340,9 +546,20 @@ const executeManagedLint = async ({ root, scope, paths, output = "human" }) => {
   if (failure !== undefined) {
     return { ...failure, code: 2, results: [] };
   }
-  const results = commands
-    .filter((command) => command.status === "ready")
-    .map((command) => executeManagedLintCommand({ command, output, root }));
+  // Prepare only when Oxlint will run, so disabled lint or an empty file list stays a no-op. The
+  // edit hook passes `prepare: false`: it lints on every edit within a short timeout.
+  if (prepare && commands.some((command) => command.status === "ready")) {
+    const prepareFailure = runPrepareCommands(root, await readSettings(root));
+    if (prepareFailure !== null) {
+      return prepareFailure;
+    }
+  }
+  // Owners lint concurrently; results, and so the printed output, keep the route order.
+  const results = await mapConcurrent(
+    commands.filter((command) => command.status === "ready"),
+    limit,
+    async (command) => await executeManagedLintCommandAsync({ command, output, root }),
+  );
   /** @type {0 | 1 | 2} */
   let code = 0;
   if (results.some((result) => result.code !== 0)) {
@@ -368,9 +585,10 @@ export const runManagedLint = async (options) => {
 const parseFileList = (content) =>
   content.split(content.includes("\0") ? "\0" : /\r?\n/u).filter((file) => file.length > 0);
 
-/** @param {readonly string[]} args - Command-line arguments after the script. @returns {{ root?: string, scope?: string, output: "human" | "json", paths?: string[] }} Parsed options. */
+/** @typedef {{ root?: string, scope?: string, output: "human" | "json", paths?: string[], concurrency?: number }} RunnerArguments */
+/** @param {readonly string[]} args - Command-line arguments after the script. @returns {RunnerArguments} Parsed options. */
 const parseArguments = (args) => {
-  /** @type {{ root?: string, scope?: string, output: "human" | "json", paths?: string[] }} */
+  /** @type {RunnerArguments} */
   const options = { output: "human" };
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
@@ -379,7 +597,10 @@ const parseArguments = (args) => {
       break;
     }
     const value = args[index + 1];
-    if (!["--root", "--scope", "--format", "--files-from"].includes(arg) || value === undefined) {
+    if (
+      !["--root", "--scope", "--format", "--files-from", "--concurrency"].includes(arg) ||
+      value === undefined
+    ) {
       throw new Error(`Unknown or incomplete argument: ${arg}`);
     }
     index += 1;
@@ -390,6 +611,12 @@ const parseArguments = (args) => {
       options.root = path.resolve(value);
     } else if (arg === "--scope") {
       options.scope = value;
+    } else if (arg === "--concurrency") {
+      const concurrency = parseConcurrency(value);
+      if (concurrency === null) {
+        throw new Error("--concurrency must be a positive integer");
+      }
+      options.concurrency = concurrency;
     } else if (arg === "--files-from") {
       // `-` reads the list from standard input; lists never travel through argv (#232).
       const list = readFileSync(value === "-" ? 0 : path.resolve(value), "utf-8");
@@ -404,7 +631,7 @@ const parseArguments = (args) => {
 };
 
 const main = async () => {
-  const { root, scope, output, paths } = parseArguments(process.argv.slice(2));
+  const { root, scope, output, paths, concurrency } = parseArguments(process.argv.slice(2));
   const resolvedRoot = root ?? (await discoverRoot(process.cwd()));
   const result = await runManagedLint({
     output,
@@ -413,6 +640,7 @@ const main = async () => {
     ),
     root: resolvedRoot,
     scope,
+    ...(concurrency === undefined ? {} : { concurrency }),
   });
   if (output === "json") {
     process.stdout.write(`${JSON.stringify(result)}\n`);

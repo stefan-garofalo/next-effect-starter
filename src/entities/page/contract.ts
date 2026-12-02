@@ -1,9 +1,8 @@
 import type * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-// A published page found by title search.
+// A page found by title search.
 export const PageHitSchema = Schema.Struct({
-  id: Schema.Finite,
   title: Schema.String,
   slug: Schema.String,
 });

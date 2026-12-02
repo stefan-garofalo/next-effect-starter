@@ -85,7 +85,7 @@ export const SiteSearch = ({ labels, source }: SiteSearchProps) => {
           {showsResults && hits.length > 0 ? (
             <ul className="-mx-2 grid gap-1">
               {hits.map((hit) => (
-                <li key={hit.id}>
+                <li key={hit.slug}>
                   <Link
                     className="block rounded-md px-2 py-1.5 text-foreground hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
                     href={pagePath(hit.slug)}

@@ -1,5 +1,5 @@
 {
-  "baseline": "2026.11.13-e6e52f90",
+  "baseline": "2026.12.02-57be16f7",
   "dependencies": {
     ".": [
       "@effect/eslint-plugin",
@@ -7,10 +7,11 @@
       "@oxlint/plugins",
       "@punks/lints",
       "@typescript-eslint/utils",
+      "eslint-plugin-jest",
       "lefthook",
       "oxfmt",
       "oxlint",
-      "oxlint-tsgolint"
+      "tsrs"
     ]
   },
   "detectedPacks": [
@@ -38,6 +39,7 @@
     "handoff",
     "harness",
     "hooks",
+    "lint-bun-test-core",
     "lint-effect-edge",
     "lint-effect-no-barrel-imports",
     "lint-effect-tsgo-recommended",
@@ -76,8 +78,6 @@
     "skill-brainstorm",
     "skill-brandkit",
     "skill-break-ui",
-    "skill-bug-discovery-phase",
-    "skill-bug-resolution-phase",
     "skill-business-finder",
     "skill-codebase-design",
     "skill-create-architecture",
@@ -114,6 +114,8 @@
     "skill-model-checking",
     "skill-next-best-practices",
     "skill-next-cache-components",
+    "skill-opensrc",
+    "skill-orchestrator-phase",
     "skill-parallel-research",
     "skill-prototype",
     "skill-prototype-phase",
@@ -124,6 +126,7 @@
     "skill-requirements-grill",
     "skill-requirements-phase",
     "skill-resolve-debt-phase",
+    "skill-retro-phase",
     "skill-review-animations",
     "skill-review-phase",
     "skill-rule-authoring",
@@ -132,6 +135,7 @@
     "skill-swarm-planner",
     "skill-tanstack-query",
     "skill-tdd",
+    "skill-to-factory",
     "skill-vercel-composition-patterns",
     "skill-vercel-react-best-practices",
     "skill-wayfinder",
@@ -166,6 +170,26 @@
     ".agents/hooks/scaffold-update-check.mjs": {
       "artifact": "copied",
       "item": "hooks"
+    },
+    ".agents/lint/oxlint/anti-slop/LICENSE": {
+      "artifact": "copied",
+      "item": "lint-typescript-anti-slop"
+    },
+    ".agents/lint/oxlint/anti-slop/index.mjs": {
+      "artifact": "copied",
+      "item": "lint-typescript-anti-slop"
+    },
+    ".agents/lint/oxlint/anti-slop/scopes/root.mjs": {
+      "artifact": "copied",
+      "item": "lint-typescript-anti-slop"
+    },
+    ".agents/lint/oxlint/frontend-layers/index.mjs": {
+      "artifact": "copied",
+      "item": "lint-react-frontend-layers"
+    },
+    ".agents/lint/oxlint/frontend-layers/scopes/root.mjs": {
+      "artifact": "copied",
+      "item": "lint-react-frontend-layers"
     },
     ".agents/scripts/activate-git-hooks.mjs": {
       "artifact": "copied",
@@ -287,30 +311,6 @@
       "artifact": "copied",
       "item": "skill-break-ui"
     },
-    ".agents/skills/bug-discovery-phase/REFERENCE.md": {
-      "artifact": "copied",
-      "item": "skill-bug-discovery-phase"
-    },
-    ".agents/skills/bug-discovery-phase/SKILL.md": {
-      "artifact": "copied",
-      "item": "skill-bug-discovery-phase"
-    },
-    ".agents/skills/bug-discovery-phase/agents/openai.yaml": {
-      "artifact": "copied",
-      "item": "skill-bug-discovery-phase"
-    },
-    ".agents/skills/bug-resolution-phase/REFERENCE.md": {
-      "artifact": "copied",
-      "item": "skill-bug-resolution-phase"
-    },
-    ".agents/skills/bug-resolution-phase/SKILL.md": {
-      "artifact": "copied",
-      "item": "skill-bug-resolution-phase"
-    },
-    ".agents/skills/bug-resolution-phase/agents/openai.yaml": {
-      "artifact": "copied",
-      "item": "skill-bug-resolution-phase"
-    },
     ".agents/skills/business-finder/SKILL.md": {
       "artifact": "copied",
       "item": "skill-business-finder"
@@ -415,7 +415,67 @@
       "artifact": "copied",
       "item": "skill-debug-agent"
     },
+    ".agents/skills/debugging-phase/AUTHORING-HANDOFF.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
     ".agents/skills/debugging-phase/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/graph.json": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/answer.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/close.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/diagnose.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/escalate.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/fix.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/reproduce.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/router.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/ship.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/phases/triage.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/references/escalation-criteria.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/references/run-state.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/references/state-bug.md": {
+      "artifact": "copied",
+      "item": "skill-debugging-phase"
+    },
+    ".agents/skills/debugging-phase/references/state-inventory.md": {
       "artifact": "copied",
       "item": "skill-debugging-phase"
     },
@@ -424,6 +484,10 @@
       "item": "skill-delivery-phase"
     },
     ".agents/skills/delivery-phase/agents/openai.yaml": {
+      "artifact": "copied",
+      "item": "skill-delivery-phase"
+    },
+    ".agents/skills/delivery-phase/graph.json": {
       "artifact": "copied",
       "item": "skill-delivery-phase"
     },
@@ -484,6 +548,10 @@
       "item": "skill-design-phase"
     },
     ".agents/skills/design-phase/agents/openai.yaml": {
+      "artifact": "copied",
+      "item": "skill-design-phase"
+    },
+    ".agents/skills/design-phase/graph.json": {
       "artifact": "copied",
       "item": "skill-design-phase"
     },
@@ -727,6 +795,10 @@
       "artifact": "copied",
       "item": "skill-docs-ingest-phase"
     },
+    ".agents/skills/docs-ingest-phase/graph.json": {
+      "artifact": "copied",
+      "item": "skill-docs-ingest-phase"
+    },
     ".agents/skills/docs-ingest-phase/phases/private-internal.md": {
       "artifact": "copied",
       "item": "skill-docs-ingest-phase"
@@ -960,6 +1032,10 @@
       "item": "skill-finder-phase"
     },
     ".agents/skills/finder-phase/agents/openai.yaml": {
+      "artifact": "copied",
+      "item": "skill-finder-phase"
+    },
+    ".agents/skills/finder-phase/graph.json": {
       "artifact": "copied",
       "item": "skill-finder-phase"
     },
@@ -1215,6 +1291,22 @@
       "artifact": "copied",
       "item": "skill-model-checking"
     },
+    ".agents/skills/model-checking/references/drift-check.md": {
+      "artifact": "copied",
+      "item": "skill-model-checking"
+    },
+    ".agents/skills/model-checking/references/state-bugs.md": {
+      "artifact": "copied",
+      "item": "skill-model-checking"
+    },
+    ".agents/skills/model-checking/scripts/model-runner-core.mjs": {
+      "artifact": "copied",
+      "item": "skill-model-checking"
+    },
+    ".agents/skills/model-checking/scripts/model-runner.mjs": {
+      "artifact": "copied",
+      "item": "skill-model-checking"
+    },
     ".agents/skills/next-best-practices/SKILL.md": {
       "artifact": "copied",
       "item": "skill-next-best-practices"
@@ -1298,6 +1390,106 @@
     ".agents/skills/next-cache-components/SKILL.md": {
       "artifact": "copied",
       "item": "skill-next-cache-components"
+    },
+    ".agents/skills/opensrc/LICENSE": {
+      "artifact": "copied",
+      "item": "skill-opensrc"
+    },
+    ".agents/skills/opensrc/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-opensrc"
+    },
+    ".agents/skills/opensrc/UPSTREAM.md": {
+      "artifact": "copied",
+      "item": "skill-opensrc"
+    },
+    ".agents/skills/orchestrator-phase/AUTHORING-HANDOFF.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/agents/openai.yaml": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/graph.json": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/charter.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/intake.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/listen.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/merge.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/reopen.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/router.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/settle.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/ship.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/solo.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/spawn.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/split.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/phases/verify.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/references/charter.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/references/hosts.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/references/ledger.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/references/report.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/references/track-brief.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/parallel-research/BLIND-MODE.md": {
+      "artifact": "copied",
+      "item": "skill-parallel-research"
     },
     ".agents/skills/parallel-research/DURABLE-REPORT.md": {
       "artifact": "copied",
@@ -1446,6 +1638,38 @@
     ".agents/skills/resolve-debt-phase/agents/openai.yaml": {
       "artifact": "copied",
       "item": "skill-resolve-debt-phase"
+    },
+    ".agents/skills/retro-phase/AUTHORING-HANDOFF.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/graph.json": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/phases/classify.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/phases/mine.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/phases/router.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/phases/write-tickets.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/references/run-state.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
     },
     ".agents/skills/review-animations/LICENSE": {
       "artifact": "copied",
@@ -1730,6 +1954,34 @@
     ".agents/skills/tdd/tests.md": {
       "artifact": "copied",
       "item": "skill-tdd"
+    },
+    ".agents/skills/to-factory/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
+    },
+    ".agents/skills/to-factory/references/fixtures/delivery-overlap.list-runs.json": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
+    },
+    ".agents/skills/to-factory/references/fixtures/file-conflict-only.list-runs.json": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
+    },
+    ".agents/skills/to-factory/references/fixtures/no-overlap.list-runs.json": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
+    },
+    ".agents/skills/to-factory/references/fixtures/orchestrator-overlap.list-runs.json": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
+    },
+    ".agents/skills/to-factory/references/land.md": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
+    },
+    ".agents/skills/to-factory/references/tools.md": {
+      "artifact": "copied",
+      "item": "skill-to-factory"
     },
     ".agents/skills/vercel-composition-patterns/AGENTS.md": {
       "artifact": "copied",
@@ -2095,7 +2347,15 @@
       "artifact": "copied",
       "item": "skill-write-backlog"
     },
+    ".agents/skills/write-backlog/assets/templates/bug-issue.md": {
+      "artifact": "copied",
+      "item": "skill-write-backlog"
+    },
     ".agents/skills/write-backlog/references/backlog-initialization.md": {
+      "artifact": "copied",
+      "item": "skill-write-backlog"
+    },
+    ".agents/skills/write-backlog/references/bug-intake.md": {
       "artifact": "copied",
       "item": "skill-write-backlog"
     },
@@ -2200,6 +2460,10 @@
       "item": "skill-write-graph-based-skills"
     },
     ".agents/skills/write-graph-based-skills/references/authoring-contract.md": {
+      "artifact": "copied",
+      "item": "skill-write-graph-based-skills"
+    },
+    ".agents/skills/write-graph-based-skills/scripts/graph-json.mjs": {
       "artifact": "copied",
       "item": "skill-write-graph-based-skills"
     },
@@ -2355,6 +2619,10 @@
       "artifact": "built",
       "item": "managed-lint"
     },
+    ".devpunks/specs/lint/assets/bun-test-core.json": {
+      "artifact": "copied",
+      "item": "lint-bun-test-core"
+    },
     ".devpunks/specs/lint/assets/effect-edge.json": {
       "artifact": "copied",
       "item": "lint-effect-edge"
@@ -2486,18 +2754,6 @@
     "oxlint.local.ts": {
       "artifact": "authored",
       "item": "managed-lint"
-    },
-    "tools/oxlint/anti-slop/LICENSE": {
-      "artifact": "copied",
-      "item": "lint-typescript-anti-slop"
-    },
-    "tools/oxlint/anti-slop/index.mjs": {
-      "artifact": "copied",
-      "item": "lint-typescript-anti-slop"
-    },
-    "tools/oxlint/frontend-layers/index.mjs": {
-      "artifact": "copied",
-      "item": "lint-react-frontend-layers"
     }
   },
   "schemaVersion": 1,
@@ -2534,7 +2790,7 @@
         "languages": [
           "typescript"
         ],
-        "name": "next-payload-starter",
+        "name": "next-effect-starter",
         "path": ".",
         "technologies": [
           "effect",

@@ -10,8 +10,8 @@ export const robots = (): MetadataRoute.Robots => {
   }
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/admin" },
-      { userAgent: ANSWER_ENGINE_CRAWLERS, allow: "/", disallow: "/admin" },
+      { userAgent: "*", allow: "/", disallow: "/api/" },
+      { userAgent: ANSWER_ENGINE_CRAWLERS, allow: "/", disallow: "/api/" },
     ],
     sitemap: new URL("/sitemap.xml", env.NEXT_PUBLIC_FRONTEND_URL).toString(),
   };

@@ -4,10 +4,15 @@ Choose one next phase from current durable authority.
 
 1. Apply [context continuity](../references/context-continuity.md): select
    trigger-specific instructions, validate required pointers and warm/cold mode.
+   A cold route first reads the goal's
+   [Delivery Handoff file](../references/phase-handoff.md#delivery-handoff-file)
+   when it exists; its `gate` is the expected route and its pointers name the
+   authority to recheck. Steps 2–9 decide; current evidence wins over the file.
    A failed resolution emits the common Phase Result and blocks its action.
-2. Preserve terminal `human_steering_required` until current user direction
-   resolves the required decision. New boundary evidence selects
-   [human-steering.md](human-steering.md).
+2. Preserve terminal `human_steering_required` until its recorded access is
+   present. New missing-access evidence selects
+   [human-steering.md](human-steering.md); every other boundary takes an
+   out-of-bounds [Autonomous Decision](../SKILL.md#afk).
 3. Before any dependent dispatch, require the
    [Architecture/SPEC Pair Complete gate](../references/artifact-state.md#architecturespec-pair-complete)
    for every delivery, including existing, resumed and local work. Missing,
@@ -32,8 +37,8 @@ Choose one next phase from current durable authority.
    retention and its current Write Backlog result through the
    [Backlog Projection Complete gate](../references/artifact-state.md#backlog-projection-complete).
    Missing, stale or contradictory required proof selects [spec.md](spec.md),
-   which routes the exact gap to Requirements Phase before planning. It owns Requirements Grill, Create Architecture,
-   Create Spec, Write Backlog and Create Plan. Valid current proof proceeds without a new approval gate;
+   which routes the exact gap to Requirements Phase before planning; Requirements
+   Phase owns every artifact up to the retained plan. Valid current proof proceeds without a new approval gate;
    optional Finder context is passed only when supplied, never manufactured.
 7. Require the retained execution plan through the
    [Plan Complete gate](../references/artifact-state.md#plan-complete). A
@@ -59,9 +64,10 @@ readback, before its exit. On every entry, the router reads back the linked
 Tasks first; a stale ticket gets its missing fact recorded before any phase is
 selected.
 
-Read only the selected phase. Each exit emits the common Phase Result. Full
-Delivery re-enters here; other modes stop at the requested boundary. An unclear
-goal blocks with the exact missing authority rather than inferred scope.
+Read only the selected phase. Each exit emits the common Phase Result and
+writes it to the Delivery Handoff file. Full Delivery re-enters here; other
+modes stop at the requested boundary. An unclear goal takes its recommended
+reading as an out-of-bounds [Autonomous Decision](../SKILL.md#afk).
 
 Same-goal revision, resume, rebase, commit, retry and handoff keep the goal's
 Pass Reports, so its pass count persists. Only an explicitly new delivery goal
