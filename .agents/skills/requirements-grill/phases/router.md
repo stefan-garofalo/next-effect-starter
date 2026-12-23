@@ -81,8 +81,11 @@ Each branch has exactly one Target Altitude and one Settled Altitude.
 ## Round Selection
 
 A question is ready when its state is `unanswered`, each prerequisite
-question is answered, each fact prerequisite is recorded, and no
-`$wayfinder` research or prototype holds it. The round Altitude is the
+question is answered, each fact prerequisite is recorded, no
+`interrupt: <batch id> raised` prerequisite remains, and no `$wayfinder`
+research or prototype holds it. An `interrupt:` prerequisite marks a question
+that waits in an open Interrupt Batch of a decorated run; it clears when that
+batch closes. The round Altitude is the
 shallowest Altitude that has a ready question in any branch. The round
 frontier is every ready question at that Altitude. Branches descend
 independently: a branch whose ready questions are deeper waits for a later
@@ -99,8 +102,9 @@ The Close Guard passes when all of these hold:
 - every auto-pinned default records its Altitude;
 - every code-bearing branch is grounded with no open technical decision;
 - every round's Required Calls record is complete; rounds before a recorded
-  `Altitude upgrade: R<N>` are exempt, and rounds before the grill's first
-  `expand` line need no `expand` line.
+  `Altitude upgrade: R<N>` are exempt, rounds before the grill's first
+  `expand` line need no `expand` line, and rounds before the grill's first
+  `diagram` line need no `diagram` line.
 
 ## Route Precedence
 
@@ -132,8 +136,8 @@ an Autonomous Decision, and the router re-enters.
 
 In the [Required Calls record](../references/artifact-output.md#required-calls),
 the round lines of R<N> are `grilling`, `wait-what`, and `show-me`; its
-checkpoint lines are `domain-modeling`, `flow-lenses`, `expand`, and
-`level derivation`.
+checkpoint lines are `domain-modeling`, `flow-lenses`, `expand`,
+`level derivation`, and `diagram`.
 A set of lines is complete when each line is present and reads `run` or
 `not due`. Rows 10 and 11 hold the next round: the router starts round R<N+1>
 only after both sets of R<N> are complete.
@@ -151,8 +155,8 @@ blocker, return that blocked outcome and stop instead of loading the gate.
   `closure_required` restate the pending request. Then stop.
 - blocked: `grill_target_unclear` asks one concrete question about the topic;
   `grill_state_conflict` names the conflicting evidence; `facts_pending` names
-  each running fact request, `$wayfinder` research, or prototype and the
-  question ids it holds; a restated gate blocker names the missing evidence.
+  each running fact request, `$wayfinder` research, prototype, or open
+  Interrupt Batch and the question ids it holds; a restated gate blocker names the missing evidence.
 - gate: load exactly that flat phase file; sibling gates stay outside the
   current trace.
 
@@ -160,3 +164,11 @@ Inside AFK `delivery-phase`, the terminal `human_steering_required`, the
 checkpoint outputs, and the `grill_target_unclear` and `grill_state_conflict`
 outputs ask nothing and stop nowhere:
 [Inside AFK Delivery](../SKILL.md#inside-afk-delivery) settles them.
+
+## Extension Points
+
+| Point | Fires at | Evidence passed |
+| --- | --- | --- |
+| `on-question` | `round` presents a question set to the user (step 4, or step 5 on route row 11); inside AFK `delivery-phase`, before `round` writes that set as Autonomous Decisions | the Current Round (round id, Altitude, frontier ids), each question in the Question Format, the round's `$show-me` view when built, the status file, and the log |
+| `on-checkpoint` | each `checkpoint` gate exit, after its Gate Outcomes entry, including the exit where step 6 settles a branch level | the round id and Altitude, the Branch Dashboard (Target and Settled Altitudes, the levels this pass settled), the round's Required Calls lines, the round diagram path, the status file, and the log |
+| `on-terminal` | the router returns terminal `grill_closed` or terminal `human_steering_required` | the status `Closure` line, the Gate Outcomes entry that records `human_steering_required` and its decision, the status file, and the log |

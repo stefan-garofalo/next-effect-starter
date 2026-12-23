@@ -19,9 +19,10 @@ silently renaming them.
 
 1. Read [project context](references/project-context.md). Resolve settings,
    Product/Backlog Root, wiki, repository, actual provider workspace, and
-   authenticated user. A missing or legacy destination returns exact
-   `hi ensure` guidance and zero writes. Completion means every destination
-   identity and the authenticated user are proven.
+   authenticated user. Resolve the provider by the step 8 rule. A missing or
+   legacy destination returns exact `hi ensure` guidance and zero writes,
+   unless the selected provider branch defines the Root. Completion means
+   every destination identity and the authenticated user are proven.
 2. Read fresh provider state for every intended object, parent, relation,
    milestone, field, and view. Completion means the current topology is known
    by stable provider identity, not inferred from names.
@@ -59,10 +60,16 @@ silently renaming them.
 7. Write every ticket title, body, and preview the user reads through
    `$wait-what`, preserving accepted meaning.
 8. Select exactly one adapter from `backlogProvider`:
-   - `Linear`: read [the Linear provider branch](references/providers/linear.md).
-   - `GitHub`: read [the GitHub provider branch](references/providers/github.md).
+   - `linear`: read [the Linear provider branch](references/providers/linear.md).
+   - `github`: read [the GitHub provider branch](references/providers/github.md).
+   - any other value: read `references/providers/<value>.md` from the
+     Decorator Skill that the prompt or handoff names. With no Decorator Skill
+     named, or none that ships that file, return `hi ensure` guidance and zero
+     writes.
+   - unset: return `hi ensure` guidance and zero writes.
    A missing hierarchy, metadata, milestone, relation, or readback capability
-   returns setup guidance and zero provider mutations.
+   returns setup guidance and zero provider mutations. Completion means one
+   provider branch is read.
 9. Write only the validated delta. Read back every intended identity,
    parent, relation, source link, field, view, milestone, status, and provider
    object. On partial failure, stop further writes and return observed writes
@@ -72,6 +79,11 @@ silently renaming them.
    created/enriched/repaired/unchanged classification, structural changes, exact
    readback, and residual delta. Completion requires the return envelope to
    reconcile byte-for-byte with the intended provider state.
+
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
 
 ## Provider-Neutral Invariants
 

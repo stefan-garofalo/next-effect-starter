@@ -28,3 +28,11 @@ ambiguity reaches `human_steering_required` before any creation request.
 
 Persist the selected gate or terminal outcome in the runtime handoff. The
 router performs no provider mutation and makes no Fog-completion claim.
+
+## Extension Points
+
+| Point           | Fires at                                                                                        | Evidence passed                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `on-question`   | the `grilling` conversation; `human-steering` exit `human_steering_required`                    | the Fog and its intake lens; the grilling child and its evidence; the conflict and the minimum human decision |
+| `on-checkpoint` | `reconcile` exit `approval_required`                                                            | the projection intent; the provider snapshot                                                                  |
+| `on-terminal`   | `human-steering` exit `human_steering_required`; `return-target` exit `bounded_result_returned` | the runtime handoff; the bounded result                                                                       |

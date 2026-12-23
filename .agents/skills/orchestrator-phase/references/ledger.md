@@ -9,7 +9,8 @@ nothing.
 
 ### Run
 
-- Run: `<slug>-<yyyy-mm-dd>`; in the factory, the factory run id
+- Run: `<slug>-<yyyy-mm-dd>`; in a decorated run, the run id its Decorator
+  Skill names
 - Orchestrator: thread link
 - Home project: path
 - State: `open` | `solo` | `closed`
@@ -38,9 +39,21 @@ it when the human changes scope; it is the run's only goal.
 
 States, in order: `proposed`, `spawned`, `shaping`, `shaped`, `delivering`,
 `in_review`, `ready`, `gated`, `landed`, `shipped`, `verified`, `settled`.
+A requirements Track stays `shaping` through its grill and compile; its
+Rounds rows carry the detail. It is `shaped` on `requirements done`.
 Side states: `stalled` (no start, no line, or an ended turn with a step that
 can move), `parked` (human hold),
 `blocked_access`, `superseded`.
+
+### Rounds
+
+| Track | Round | File | Altitude | Posted | State |
+| --- | --- | --- | --- | --- | --- |
+
+One row per escalated round by [the Grill Desk](grill-desk.md); an escalated
+question outside a grill is a one-question round. States, in order: `open`,
+`classifying`, `asked`, `relayed`. A row that is not `relayed` is open work:
+its Track waits on the Orchestrator, or on the `decision` items of the row.
 
 ### Siblings
 
@@ -69,7 +82,8 @@ hold waits; all other work moves.
 | --- | --- | --- | --- | --- |
 
 - Id: `N1`, `N2`, …; never reused.
-- Kind: `gate` | `access` | `out-of-bounds`.
+- Kind: `gate` | `access` | `out-of-bounds` | `decision` (a human-owned
+  grill question, by [the Grill Desk](grill-desk.md)).
 - Line: one quotable sentence that names the item and the answer expected.
 
 An answered item moves to Decisions with the human's words.

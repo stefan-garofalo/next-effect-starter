@@ -48,6 +48,11 @@ Completion of one path does not imply loading another path.
 - Public docs work that runs the writer flow must include the fragment sufficiency checkpoint from [phases/public-docs.md](phases/public-docs.md); inside AFK `delivery-phase` it settles by [Inside AFK Delivery](#inside-afk-delivery).
 - After a path completes, report enough state for future resume: selected path, inputs processed, docs written or skipped, validation, blockers, and next path if any.
 
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
+
 ## Inside AFK Delivery
 
 Inside AFK `delivery-phase`, every docs-ingest gate settles as an

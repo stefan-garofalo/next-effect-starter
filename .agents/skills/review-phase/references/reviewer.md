@@ -48,6 +48,16 @@ scenario: concrete inputs or state that reach the changed line and produce a
 wrong result. A candidate without one drops. Zero findings is the expected
 result of a clean change.
 
+When reviewing changed tests or requesting coverage, read
+[test retention](../../tdd/high-signal-tests.md#decide-retention-after-green).
+Resolve the installed skill path in the reviewed commit and read it with
+`git show <head>:<path>`. For requested coverage, name the escaping regression,
+why existing checks miss it, and its user impact. For low-signal tests with a
+concrete cost, propose folding them into existing coverage or authorized removal
+under the retention rule. Apply the existing Lens, Verify and Rank rules to any
+finding. Missing test counts or a preference for another layer alone do not
+qualify. Mechanical test failures remain with their verifier.
+
 ## State
 
 A **State Bug** needs a prior event, an interleaving or data left by a prior

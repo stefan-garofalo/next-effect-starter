@@ -24,3 +24,12 @@ its first report, and amends it in place when the human changes a rule.
     Track opens one.
 11. **Test identities.** Accounts Workers use for verification, by store
     reference, never by value.
+12. **Grill.** The [Grill Desk](grill-desk.md) settings:
+    - Desk: `on` (default) or `off`, where each Track asks the human in its
+      own thread.
+    - Human altitudes: the grill Altitudes whose `judgement` questions go to
+      the human. Default `L1, L2`; `L1` for a requirements run whose Decorator
+      Skill closes L2 itself.
+    - Sources: the decision sources Tracks import as answered, by path.
+    - Hand-off: the line Listen sends a Track on `requirements done`.
+      Default `$delivery-phase`.

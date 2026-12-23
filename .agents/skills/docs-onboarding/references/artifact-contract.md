@@ -4,19 +4,9 @@ Use this reference while executing `docs-onboarding`.
 
 ## Project Map
 
-Before the targeted grill starts, write:
-
-- `<wiki-root>/content/docs/project/onboarding/project-map.md`
-
-The Project Map must include:
-
-- feature and UX flows
-- operator/developer workflows and commands
-- app, package, and code paths for each flow
-- docs and backlog sources for each flow
-- integrations and data boundaries
-- contradictions and missing evidence
-- candidate spec groupings
+Write the Project Map before the targeted grill starts. Its path and required
+contents live in the
+[Project Map step](project-reconstruction.md#project-map-step).
 
 ## Onboarding Grill Artifacts
 

@@ -24,7 +24,7 @@ This file is a Built Artifact. `hi update` renders it again from Project setting
 | `planning` | `business-finder`, `create-architecture`, `create-plan`, `create-spec`, `delivery-phase`, `finder-phase`, `functional-finder`, `goalify`, `grilling`, `handoff`, `implement-spec`, `opensrc`, `orchestrator-phase`, `prototype-phase`, `repo-asset-management`, `resolve-debt-phase`, `review-phase`, `wayfinder` |
 | `quality` | `codebase-design`, `make-tsuite`, `simplify`, `tdd` |
 | `react` | `async-react-patterns`, `react-doctor`, `vercel-composition-patterns`, `vercel-react-best-practices` |
-| `requirements` | `brainstorm`, `domain-modeling`, `flow-lenses`, `repo-asset-management`, `requirements-grill`, `requirements-phase`, `to-factory`, `write-backlog` |
+| `requirements` | `brainstorm`, `domain-modeling`, `flow-lenses`, `repo-asset-management`, `requirements-grill`, `requirements-phase`, `write-backlog` |
 | `research` | `improve-codebase-architecture`, `parallel-research`, `prototype` |
 | `shadcn` | `shadcn` |
 | `subagents` | `swarm-planner` |

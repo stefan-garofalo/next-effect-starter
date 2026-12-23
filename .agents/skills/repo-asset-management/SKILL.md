@@ -21,6 +21,11 @@ Use when a workflow needs durable links for approved design assets, prototype sc
    - Bitbucket: [references/bitbucket.md](references/bitbucket.md)
 5. Return stable URLs plus original local filenames to the caller.
 
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
+
 ## Rules
 
 - Never hand off temp file paths, transient browser URLs, or local screenshots as durable evidence.

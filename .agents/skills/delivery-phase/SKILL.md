@@ -11,47 +11,48 @@ disable-model-invocation: true
 `delivery-phase` is a reusable phase router.
 
 1. Read [phases/router.md](phases/router.md).
-2. Inspect only enough issue, architecture, spec, plan, notes, diff, Pass Report,
+2. **Decorators** ([Decorator Skills](../write-graph-based-skills/references/authoring-contract.md#decorator-skills)).
+   Read `decorators` from the Delivery Handoff file (on entry: from the
+   prompt). For each decorator, load its `SKILL.md`, then its
+   `references/delivery-phase.md`, and write
+   `decorators: <decorator>[, <decorator>]` in the Delivery Handoff file. A
+   named decorator that is not installed stops the run at entry as missing
+   access. No `decorators` entry: run the core skill.
+3. Inspect only enough issue, architecture, spec, plan, notes, diff, Pass Report,
    [Delivery Handoff file](references/phase-handoff.md#delivery-handoff-file),
    validation, and docs state to choose the current gate.
-3. If approved artifact links or UI Evidence links are present, carry them as routing evidence.
-4. Load exactly one phase file from `phases/`.
-5. Complete that phase and write its Phase Result to the Delivery Handoff file. Full delivery re-enters routing immediately; other modes stop at their selected boundary.
+4. If approved artifact links or UI Evidence links are present, carry them as routing evidence.
+5. Load exactly one phase file from `phases/`.
+6. Complete that phase and write its Phase Result to the Delivery Handoff file. Full delivery re-enters routing immediately; other modes stop at their selected boundary.
 
 Full delivery grants its selected inner steps the authority to reach closeout; a step beyond accepted bounds takes an out-of-bounds [Autonomous Decision](#afk). Progressive loading still exposes one phase at a time.
 
 ## AFK
 
 `delivery-phase` is an **AFK** phase: the human starts it and is away until
-its stop. Starting it grants the run authority to decide. Every mode, every
-phase file and every inner step it runs, including Requirements Phase,
-`implement-spec`, `debugging-phase` and their workers, settles each pending
-user question as an **Autonomous Decision**:
+its stop. Every mode, every phase file and every inner step it runs, including
+Requirements Phase, `implement-spec`, `debugging-phase` and their workers,
+settles each pending user question as an **Autonomous Decision** through the
+local AFK action of [`$on-question`](../on-question/SKILL.md#local-afk). For
+delivery:
 
-1. Choose the recommended answer from current artifacts and evidence.
-2. Mark it **out-of-bounds** when it changes accepted requirements or scope,
-   weakens a gate, substantially redesigns implementation, or replaces a
-   decision any delivery file or inner step reserves for the human
-   (`human_steering_required`, `review_budget_exhausted`, human direction).
-   Mark every other decision in-bounds.
-3. Record the question, the answer, the evidence and the mark in the Phase
-   Result's `changed_facts` and in the Delivery Handoff's
-   `autonomous_decisions`.
-4. For an out-of-bounds decision, post one thread message at once that opens
-   with `⚠️ AUTONOMOUS DECISION OUTSIDE ACCEPTED BOUNDS` and states the
-   question, the answer, the evidence and how to reverse it.
-5. Continue.
+- The decisions reserved for the human are those any delivery file or inner
+  step names: `human_steering_required`, `review_budget_exhausted`, human
+  direction.
+- Record each decision in the Phase Result's `changed_facts` and in the
+  Delivery Handoff's `autonomous_decisions`, by ID and one-line summary; the
+  full record goes to the run's decisions file
+  ([decision records](../on-question/references/decision-records.md)).
+- The stop path for missing access is [human steering](phases/human-steering.md).
 
 Every report the human reads opens with the full Autonomous Decisions list,
 out-of-bounds first: the closeout report, every stop report and the PR body's
 [Autonomous Decisions Block](phases/closeout.md#autonomous-decisions-block).
-This rule outranks any vendored inner skill (such as `$grilling`, `$tdd`,
+The local AFK action outranks any vendored inner skill (such as `$grilling`, `$tdd`,
 `$swarm-planner`, `$debug-agent`, `$domain-modeling`, `$verify-behavior`)
 that would ask, wait or stop; the calling skill maps each such point. Never
 call `AskUserQuestion`, `request_user_input` or any other question tool during
-delivery. Only missing access that no decision can
-grant, such as credentials, permissions or an unreachable provider, selects
-[human steering](phases/human-steering.md).
+delivery.
 
 ## Orchestrated Track
 

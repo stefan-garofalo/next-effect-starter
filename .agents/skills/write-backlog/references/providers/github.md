@@ -40,7 +40,7 @@ the exact gap and zero writes.
 ## Initialization Metadata, Fields, and Views
 
 Use `updateProjectV2` and `linkProjectV2ToRepository` to project the Product
-brief, business objectives, target users, product boundaries, Product Map,
+brief, business objectives, target users, product boundaries, Backlog Map,
 constraints and non-goals, operating rules, owner, repository link, wiki link,
 and current and future `V*` context. Richer meaning remains in the wiki.
 
@@ -60,7 +60,7 @@ Create or preserve semantically equivalent product-owner views. Supported
 automatic inputs are `createProjectV2View` and `updateProjectV2View` fields
 `name`, `layout`, `configuration.visibleFieldIds`, and `filter`:
 
-- **Product Map**: Product Area, Initiative, and Epic structure
+- **Backlog Map**: Product Area, Initiative, and Epic structure
 - **Roadmap**: repository `V*` milestones with rolled-up Story/Task progress
 - **Fogs**: unresolved provenance, affected structures, and production evidence
 - **Current Delivery**: active Stories and Tasks with native blocker readiness

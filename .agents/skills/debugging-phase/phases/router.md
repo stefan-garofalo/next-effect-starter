@@ -42,8 +42,8 @@ Select the first match.
 11. Standalone whose confirmed cause has the criteria result `escalate`:
     terminal `human_steering_required`.
 12. Fix path with no verified fix: [fix.md](fix.md).
-13. Bug entry whose ship outcome is `complete`, with the pull request open
-    outside a Factory Run: terminal `fixed`.
+13. Bug entry whose ship outcome is `complete`, with the pull request open:
+    terminal `fixed`.
 14. Bug entry with a verified fix: [ship.md](ship.md).
 15. Standalone with a verified fix and the review command handed over:
     terminal `fixed`.
@@ -54,3 +54,11 @@ entry. A scoped entry selects no triage, close, answer, escalate or ship gate.
 
 Load only the selected gate. Every gate exit writes its record and re-enters
 here.
+
+## Extension Points
+
+| Point           | Fires at                                                                                                                                                     | Evidence passed                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `on-question`   | `diagnose` exit `human_steering_required` (standalone: the next action exceeds the run's bounds); Routing Order 11 before terminal `human_steering_required` | the evidence record with the decision needed; the Debugging Handoff                                                         |
+| `on-checkpoint` | none                                                                                                                                                         | none                                                                                                                        |
+| `on-terminal`   | terminal `done`, `fixed`, `returned` or `human_steering_required`                                                                                            | the Debugging Handoff (`outcome`, `route`); the Triage Record; the evidence record; the ticket readback or the pull request |

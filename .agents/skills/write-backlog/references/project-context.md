@@ -8,7 +8,7 @@ Read this reference for every mutation.
    inside AFK `delivery-phase`, so does an out-of-bounds
    [Autonomous Decision](../../delivery-phase/SKILL.md#afk) recorded in the wiki.
 2. The project wiki owns durable product meaning: Product brief, objectives,
-   users, boundaries, Product Map, constraints and non-goals, operating rules,
+   users, boundaries, Backlog Map, constraints and non-goals, operating rules,
    owner, repository, wiki, and `V*` milestone context.
 3. `.devpunks/settings.json` selects the provider and Product/Backlog Root. It
    does not define product meaning.
@@ -18,7 +18,7 @@ Read this reference for every mutation.
    accepted evidence uses a verified commit/blob URL, not a local path or mutable
    branch URL.
 
-Read routed `apps/wiki/` product artifacts before composing the delta. A valid
+Read routed product artifacts in the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists) before composing the delta. A valid
 Requirements Phase result may have no Finder or Fog provenance; immutable
 specification authority plus accepted placement is sufficient to reuse, enrich,
 or create the needed hierarchy.
@@ -43,7 +43,8 @@ automatic Normalization.
 ## Authenticated User
 
 Read the authenticated user through the same provider connection that proved
-the workspace: Linear `viewer` or GitHub `viewer`. Each workspace gives the same
+the workspace: Linear `viewer`, GitHub `viewer`, or the read that a Decorator
+Skill's provider branch names. Each workspace gives the same
 person a different user ID, so use only the ID read through the proven
 connection. Git author and committer values are free text and prove no person.
 

@@ -1,6 +1,7 @@
 # Linear Provider Adapter
 
-Read this reference only when the resolved provider is Linear. It translates
+Read this reference when the resolved provider is Linear, or when a Decorator
+Skill's provider branch sends you here. It translates
 the provider-neutral mutation envelope into native Linear objects; hierarchy
 policy and mutation authority remain in Write Backlog.
 
@@ -52,7 +53,7 @@ parent, or unsupported representation returns the exact gap and zero writes.
 ## Initialization Metadata and Views
 
 Project wiki content remains authoritative. Project the Root's Product brief,
-business objectives, target users, product boundaries, Product Map, constraints
+business objectives, target users, product boundaries, Backlog Map, constraints
 and non-goals, operating rules, owner, repository link, wiki link, and current
 and future `V*` context into supported Initiative fields and description.
 
@@ -67,7 +68,7 @@ only after a structural preview.
 
 Preserve semantically equivalent existing views before proposing another:
 
-- **Product Map**: Product Area, Initiative, and Epic structure without Story
+- **Backlog Map**: Product Area, Initiative, and Epic structure without Story
   or Task noise
 - **Roadmap**: ordered `V*` milestones and Story/Task progress rolled up through
   Epic and Initiative outcomes

@@ -108,6 +108,11 @@ its code beside a short name in the relevant heading, table row, or diagram
 label; messages to humans use that name. Diagrams may use
 separate internal node IDs; record the public selector on the visible element.
 
+A block may carry an element role; `seam` is the only role. Give each seam (a
+place where behavior changes without editing the caller, in `codebase-design`
+terms) its own addressable block with role `seam`. Its `ARC-###` code is the
+seam's lasting key. Leave the role empty on every other block.
+
 Preserve selectors across refresh and reordering. Keep retired or superseded
 selectors with their disposition and replacement links; allocate a new code for
 a new element. Never reuse or renumber codes to match document position.

@@ -33,8 +33,9 @@ handoff write.
      open round as superseded. Set N to the round counter plus one and write
      "Round N started" with its source (first round, Verdict, or change
      request) before any code edit.
-2. For a new round, list the variants: 3 by default; up to 5 when the user
-   asks; never more than 5. Give each a name and a divergence axis (layout,
+2. For a new round, list the variants: 3 by default; the count the user
+   asks for or the run records (`proposal_count`), from 1 to 5; never more
+   than 5. Give each a name and a divergence axis (layout,
    density, personality, motion, or interaction model); no two variants
    share an axis position. A `riff` diverges around the named variant's
    direction; a `combine` joins the named parts of the named variants.
@@ -54,8 +55,8 @@ handoff write.
      Plan entry;
    - `mobile-native`, mandatory for responsive web;
    - for existing-UI intent `improve-existing`, pass that intent to
-     `design-taste-frontend` and run its route "Redesign, restyle or review of
-     an existing page or app screen".
+     `design-taste-frontend` as a redesign: it keeps the stack, identity and
+     behavior, scopes its edits and fixes the biggest issue first.
 5. Check every built variant at 375px and 1280px: it renders, its
    interactions respond, the console is clean, and nothing overflows
    horizontally. Screenshot both widths and get durable links through
@@ -71,7 +72,8 @@ handoff write.
   branch, behind the dev-only `?variant=` switch; production builds ignore
   the switch.
 - The round counter increases only when a new round starts.
-- A round holds 3 to 5 variants unless a recorded steering decision dropped
+- A round holds 1 to 5 variants: 3 unless the user asked for another count,
+  the run recorded `proposal_count`, or a recorded steering decision dropped
   one.
 
 ## Completion Evidence

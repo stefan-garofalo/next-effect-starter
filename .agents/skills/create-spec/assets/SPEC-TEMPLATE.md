@@ -31,16 +31,18 @@ _Architecture: immutable `#spec-traceability` link labeled OUT-001, plus relevan
 
 ## Spec Invariants
 
-_One row per checkable grill axiom. `Form` takes one
+_One row per checkable grill axiom. `Axiom` cites the glossary key
+`<glossary page>#AX-<n>`, or the page and position of an axiom with no number
+yet (readiness Spec Invariant contract). `Form` takes one
 [Form](../../tdd/properties.md#form) value
 (`example | property | stateful-property | model | type`); `Pattern` names its
 [Property Pattern](../../tdd/properties.md#property-patterns) or `none`; `Seam`
 names the public interface the test drives; `Model` names the Model file or
 `none`. Write `none` when the spec has no Spec Invariant._
 
-| INV | Rule | Source (Q anchor) | Form | Pattern | Seam | Model |
-| --- | --- | --- | --- | --- | --- | --- |
-| INV-001 | **[Short name]**: [Rule the code must keep] | [Q link] | [Form] | [Pattern or none] | [Seam] | [Model or none] |
+| INV | Rule | Axiom | Source (Q anchor) | Form | Pattern | Seam | Model |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| INV-001 | **[Short name]**: [Rule the code must keep] | [Glossary key or page and position] | [Q link] | [Form] | [Pattern or none] | [Seam] | [Model or none] |
 
 ## Constraints
 

@@ -42,6 +42,8 @@ docs ingest or no-op, and validation are complete.
      `write-backlog`'s delivery-status branch the pull request state `ready`
      and the step 4 outcome: the requested reviewer, or the named Directing
      Human when no request was sent. Read it back.
+  7. Fire the [`on-progress`](router.md#extension-points) Extension Point
+     for the PR-ready checkpoint; with no attachment, it records nothing.
 
   A write that fails for missing access selects
   [human steering](human-steering.md); repair any other failed write and rerun
@@ -80,18 +82,29 @@ between the markers.
 ## ⚠️ Autonomous Decisions
 
 > [!CAUTION]
-> Delivery took <n> decisions without the human; <k> are OUTSIDE ACCEPTED
-> BOUNDS. Review each one before merge.
+> This PR carries <n> decisions taken without the human; <k> are OUTSIDE
+> ACCEPTED BOUNDS. Review each one before merge. Full records:
+> <link to each decisions file>.
 
-| Bounds | Question | Decision | Evidence | How to reverse |
-| --- | --- | --- | --- | --- |
-| **OUT-OF-BOUNDS** | ... | ... | ... | ... |
-| in-bounds | ... | ... | ... | ... |
+| Bounds | ID | Summary |
+| --- | --- | --- |
+| **OUT-OF-BOUNDS** | AD-<runId>-<n> | <one plain line> |
+| in-bounds | AD-<runId>-<n> | <one plain line> |
+<!-- hi:autonomous-decisions:data [<one JSON record per row this run took with a descriptor>] -->
 <!-- hi:autonomous-decisions:end -->
 ```
 
-List every decision in the Delivery Handoff's `autonomous_decisions`,
-out-of-bounds rows first.
+List one row per record the PR adds to `.devpunks/delivery/*/decisions.md`
+files, by the
+[decision record rules](../../on-question/references/decision-records.md#id-and-summary-elsewhere),
+out-of-bounds rows first. This covers the decisions of earlier runs in the
+Run Chain.
+
+- **ID:** the record's Autonomous Decision ID
+  ([ID](../../on-question/references/decision-records.md#id)). Every row has
+  one.
+- **Data comment:** `[]`. A Decorator Skill attached at `after-gate closeout`
+  may rewrite it by its own record rules.
 
 ## PR Watch
 

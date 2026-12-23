@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 - **Role:** public lifecycle entrypoint for one tech debt phase item
 - **Scope:** one candidate or accepted debt item, never generic debt management
-- **Canonical input:** `<wiki-root>/content/docs/project/tech-debt/<domain>/<spec>/<debt-slug>.md`, where `<wiki-root>` is the wiki location declared in the project wiki contract (`apps/wiki` by default)
+- **Canonical input:** `<wiki-root>/content/docs/project/tech-debt/<domain>/<spec>/<debt-slug>.md`, where `<wiki-root>` is the wiki location declared in the project wiki contract, else the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists)
 - **Source of truth:** debt file; backlog mirrors are secondary and may be stale
 - **Delegates to:** `$parallel-research` for independent readonly checks
 - **Manual handoffs:** accepted debt presents a bounded brief for explicit user invocation of `$requirements-phase`, then of `$delivery-phase`

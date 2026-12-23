@@ -50,9 +50,9 @@ observed current behavior distinctly; mark unknowns.]
 
 [Beside the map: question/evidence anchors and a short causal conclusion.]
 
-| Block selector / component / level | Owner | State and authority | Interface / dependency | Supported constraint and source |
-| --- | --- | --- | --- | --- |
-| [ARC code + explicit anchor; name] | [Owner] | [Authority and mutation rights] | [Exact accepted boundary] | [Constraint; Q/evidence] |
+| Block selector / component / level | Role | Owner | State and authority | Interface / dependency | Supported constraint and source |
+| --- | --- | --- | --- | --- | --- |
+| [ARC code + explicit anchor; name] | [`seam`, or empty] | [Owner] | [Authority and mutation rights] | [Exact accepted boundary] | [Constraint; Q/evidence] |
 
 ## Critical Flows and Boundaries
 

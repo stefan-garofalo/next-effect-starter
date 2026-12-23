@@ -239,6 +239,20 @@
       "kind": "terminal"
     }
   ],
+  "extensionPoints": [
+    {
+      "id": "on-question",
+      "firesAt": "`brand`, `compose` or `verdict` asks for the user's reply; `intake` exit blocked `intake_low_confidence`; blocked `design_target_unclear`; a gate exit `human_steering_required`"
+    },
+    {
+      "id": "on-checkpoint",
+      "firesAt": "checkpoint `brand_acceptance_required`, `composition_acceptance_required` or `verdict_required`"
+    },
+    {
+      "id": "on-terminal",
+      "firesAt": "terminal `human_steering_required`, `requirements_phase_return` or `design_complete`"
+    }
+  ],
   "edges": [
     {
       "from": "router",

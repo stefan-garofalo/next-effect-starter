@@ -25,8 +25,10 @@ const errorMessage = (error) => (error instanceof Error ? error.message : String
 
 /** @param {string} scope @param {string} file @returns {boolean} */
 const contains = (scope, file) => scope === "." || file === scope || file.startsWith(`${scope}/`);
+/** Literal copy of `wikiRootCandidates` (`@punks/features-scaffold-model`); a CLI test keeps them equal. */
+const wikiRootCandidates = ["apps/wiki", "apps/frontend/wiki", "app/wiki", "wiki"];
 /** @param {string} file @returns {boolean} */
-const wiki = (file) => ["wiki", "app/wiki", "apps/wiki"].some((scope) => contains(scope, file));
+const wiki = (file) => wikiRootCandidates.some((scope) => contains(scope, file));
 /** @param {unknown} value @returns {value is string} */
 const validPath = (value) =>
   typeof value === "string" &&

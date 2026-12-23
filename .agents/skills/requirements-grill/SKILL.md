@@ -14,11 +14,19 @@ Target Altitude or parked. The closed grill feeds `create-architecture`, then
 
 1. Load [the grill router](phases/router.md) on every invocation and resume,
    including direct entry into any gate.
-2. Recompute the route from the precision inputs, the grill status file and
+2. **Decorators** ([Decorator Skills](../write-graph-based-skills/references/authoring-contract.md#decorator-skills)).
+   Read `Decorators` from the status
+   [Precision Inputs](references/artifact-output.md#precision-inputs) (on
+   entry: from the prompt or the calling skill). For each decorator, load its
+   `SKILL.md`, then its `references/requirements-grill.md`, and write
+   `Decorators: <decorator>[, <decorator>]` in the status Precision Inputs. A
+   named decorator that is not installed stops the run at entry as missing
+   access. No `Decorators` entry, or `none`: run the core skill.
+3. Recompute the route from the precision inputs, the grill status file and
    log, and the current message; the transcript is never required.
-3. Load exactly the one gate the router selects, or return its single
+4. Load exactly the one gate the router selects, or return its single
    terminal, checkpoint, or blocked outcome.
-4. After the gate writes its outcome to the status file, stop or re-enter
+5. After the gate writes its outcome to the status file, stop or re-enter
    this bootstrap.
 
 The router is the sole route authority and the single home of the
@@ -36,6 +44,11 @@ work and every child-skill call:
 - `close`: confirmation, final `$domain-modeling`, `$show-me` of the persisted
   understanding, wiki synthesis, and the `$create-architecture` handoff.
 
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
+
 ## Plain-Chat Questions
 
 Every grill question, confirmation, correction request, and status update
@@ -51,8 +64,8 @@ Inside AFK `delivery-phase`, the grill sends the user no question at all:
 Inside AFK `delivery-phase`, directly or through `requirements-phase`, the
 grill sends the user nothing and waits for no reply. Each point below that
 would ask or stop for the user settles as an
-[Autonomous Decision](../delivery-phase/SKILL.md#afk): settle, mark, record,
-and post it as that section directs, and also log it in the grill. This
+[Autonomous Decision](../on-question/SKILL.md#local-afk): settle, mark, record,
+and post it as that action directs, and also log it in the grill. This
 section is the single map; each gate points here.
 
 - **Round.** Build the round and write its Current Round as usual, then send
@@ -100,6 +113,32 @@ The structured question tool rule above still holds. Blocked outcomes that
 hold no user decision (`facts_pending`, `call_failed`,
 `precision_input_unreadable`) keep their behavior for the caller to handle;
 by delivery-phase AFK, only missing access waits for the human.
+
+## Orchestrated Track
+
+When `$on-question` selects its Orchestrated mode (this grill runs in a Track
+of an `$orchestrator-phase` run with the Grill desk `on`), the grill's human is
+the Orchestrator: it answers each question itself or asks the human. This
+section is the single map; each gate points here, and it outranks
+[Inside AFK Delivery](#inside-afk-delivery).
+
+- **Round.** Build the round as usual, then write it as the
+  [round file](references/artifact-output.md#round-file) and escalate it:
+  send the Orchestrator one `round posted R<N> L<n> <round file path>` line,
+  then stop. The round's `wait-what` and `show-me` lines read
+  `not due — Orchestrated Track`: the Orchestrator presents to the human.
+- **Response set.** The Orchestrator's reply answers by question id.
+  `checkpoint` records each answer with `Source: human via Orchestrator` or
+  `Source: Orchestrator`, and the reply's basis as its `Evidence:` line.
+- **Imports.** Before each round, re-read the run's `grill.md` Amendments that
+  the brief names; record each new row as an answered decision, and drop a
+  frontier question that a row settles.
+- **Every question travels in a round:** compile gaps, glossary, axiom and
+  Flow Lenses questions, and a `human_steering_required` exit, which becomes a
+  question of the next round.
+- **Confirmation and closure.** `close` sends the confirmation and closure
+  request as a one-question round. The Orchestrator's reply confirms and
+  closes; record its words in place of the human's quote.
 
 ## Round Message
 

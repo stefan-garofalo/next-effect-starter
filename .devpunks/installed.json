@@ -1,5 +1,5 @@
 {
-  "baseline": "2026.12.02-57be16f7",
+  "baseline": "2026.12.21-99d0e641",
   "dependencies": {
     ".": [
       "@effect/eslint-plugin",
@@ -135,7 +135,6 @@
     "skill-swarm-planner",
     "skill-tanstack-query",
     "skill-tdd",
-    "skill-to-factory",
     "skill-vercel-composition-patterns",
     "skill-vercel-react-best-practices",
     "skill-wayfinder",
@@ -631,10 +630,6 @@
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/README.md": {
-      "artifact": "copied",
-      "item": "skill-design-taste-frontend"
-    },
     ".agents/skills/design-taste-frontend/SKILL.md": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
@@ -643,35 +638,111 @@
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/assets/app.css": {
+    ".agents/skills/design-taste-frontend/assets/fan/fan.js": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/assets/base.css": {
+    ".agents/skills/design-taste-frontend/assets/fonts/familjen-grotesk/OFL.txt": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/assets/base.js": {
+    ".agents/skills/design-taste-frontend/assets/fonts/familjen-grotesk/font.css": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/assets/charts.js": {
+    ".agents/skills/design-taste-frontend/assets/fonts/familjen-grotesk/latin.woff2": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/assets/scenes/stage.css": {
+    ".agents/skills/design-taste-frontend/assets/fonts/figtree/OFL.txt": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/assets/scenes/stage.js": {
+    ".agents/skills/design-taste-frontend/assets/fonts/figtree/font.css": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/evals/evals.json": {
+    ".agents/skills/design-taste-frontend/assets/fonts/figtree/latin.woff2": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/app.json": {
+    ".agents/skills/design-taste-frontend/assets/fonts/instrument-sans/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/fonts/instrument-sans/font.css": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/fonts/instrument-sans/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/fonts/public-sans/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/fonts/public-sans/font.css": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/fonts/public-sans/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/anton/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/anton/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/bricolage-grotesque/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/bricolage-grotesque/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/jost/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/jost/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/newsreader/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/newsreader/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/tenor-sans/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/lettering/tenor-sans/latin.woff2": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/paper/paper.css": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/paper/paper.js": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/poster/anybody/OFL.txt": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/assets/poster/anybody/latin.woff2": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
@@ -679,111 +750,539 @@
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/heroes.json": {
+    ".agents/skills/design-taste-frontend/library/styles.json": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/motions.json": {
+    ".agents/skills/design-taste-frontend/references/writing.md": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/palettes.json": {
+    ".agents/skills/design-taste-frontend/scripts/aperture.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/photos.json": {
+    ".agents/skills/design-taste-frontend/scripts/button.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/sections.json": {
+    ".agents/skills/design-taste-frontend/scripts/cast.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/sites.json": {
+    ".agents/skills/design-taste-frontend/scripts/direct.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/library/type.json": {
+    ".agents/skills/design-taste-frontend/scripts/gradient.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/app-screens.md": {
+    ".agents/skills/design-taste-frontend/scripts/ink.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/colour.md": {
+    ".agents/skills/design-taste-frontend/scripts/layout.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/copy.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/aperture-mask.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/critique.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/aperture-plate.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/imagery.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/aperture-studio.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/layout.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/browser.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/motion.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-actions.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/research.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-board.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/scenes.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-fit.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/tells.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-ink.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/references/type.md": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-layout.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/assets.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-shapes.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/draw.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/button-source.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/inspect.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/carry-route.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/lib/app-draw.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/carry-sample.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/lib/cdp.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/carry.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/lib/probe.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/cast-board.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/lib/rules.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/cast-light.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/lint.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/cast-motion.mjs": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
-    ".agents/skills/design-taste-frontend/scripts/scenes.mjs": {
+    ".agents/skills/design-taste-frontend/scripts/lib/cast-shape.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/cast-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/deadline.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/files.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/frame-desk.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/frame-engine.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/frame-sites.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/gradient-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/gradient-engine.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/help.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/ink-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/ink-screen.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/ink-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/layout-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/layout-engine.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/lettering-files.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/lettering-ink.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/lettering-lines.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/lettering-stack.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/lettering.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/light-arrival.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/light-css.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/light-layout.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/light-motion.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/light-optics.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/light-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/look-assets.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/look-motion.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/look-page.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/look-reflow.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/look-report.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/look-task.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-flight.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-fold.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-forest.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-marks.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-metal.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-player.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-rig.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-rive.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-routes.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-stage.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-studio.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-svg.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/mascot-swim.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/navigation.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/paint-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/paint-contrast.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/paint-css.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/paint-engine.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/paint-roles.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/paint-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/poster-engine.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/poster-fit.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/poster-page.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/poster-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/poster-studio.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/poster-words.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/proc.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/rates-css.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/rates-model.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/rates-view.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/serve.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sheet-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sheet-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-draw.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-glyphs.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-motion.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-profile.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-ruler.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/sign-stamp.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/story-art.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/story-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/story-routes.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/story-sequence.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/story-shift.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-catalogue.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-export.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-folders.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-history.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-picture.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-random.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/style-type.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/words-board.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/words-fit.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/lib/words-source.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/look.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/mascot.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/paint.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/poster.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/rates.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/sign.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/story.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/scripts/style.mjs": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/character/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/character/drawing.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/index/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/objects/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/operations/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/photographic/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/print/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/signal/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/space/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/type/SKILL.md": {
+      "artifact": "copied",
+      "item": "skill-design-taste-frontend"
+    },
+    ".agents/skills/design-taste-frontend/subskills/workspace/SKILL.md": {
       "artifact": "copied",
       "item": "skill-design-taste-frontend"
     },
@@ -864,6 +1363,10 @@
       "item": "skill-docs-onboarding"
     },
     ".agents/skills/docs-onboarding/references/artifact-contract.md": {
+      "artifact": "copied",
+      "item": "skill-docs-onboarding"
+    },
+    ".agents/skills/docs-onboarding/references/project-reconstruction.md": {
       "artifact": "copied",
       "item": "skill-docs-onboarding"
     },
@@ -1419,6 +1922,10 @@
       "artifact": "copied",
       "item": "skill-orchestrator-phase"
     },
+    ".agents/skills/orchestrator-phase/phases/answer.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
     ".agents/skills/orchestrator-phase/phases/charter.md": {
       "artifact": "copied",
       "item": "skill-orchestrator-phase"
@@ -1468,6 +1975,10 @@
       "item": "skill-orchestrator-phase"
     },
     ".agents/skills/orchestrator-phase/references/charter.md": {
+      "artifact": "copied",
+      "item": "skill-orchestrator-phase"
+    },
+    ".agents/skills/orchestrator-phase/references/grill-desk.md": {
       "artifact": "copied",
       "item": "skill-orchestrator-phase"
     },
@@ -1595,6 +2106,10 @@
       "artifact": "copied",
       "item": "skill-requirements-grill"
     },
+    ".agents/skills/requirements-grill/graph.json": {
+      "artifact": "copied",
+      "item": "skill-requirements-grill"
+    },
     ".agents/skills/requirements-grill/phases/checkpoint.md": {
       "artifact": "copied",
       "item": "skill-requirements-grill"
@@ -1623,11 +2138,47 @@
       "artifact": "copied",
       "item": "skill-requirements-grill"
     },
+    ".agents/skills/requirements-phase/AUTHORING-HANDOFF.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
     ".agents/skills/requirements-phase/SKILL.md": {
       "artifact": "copied",
       "item": "skill-requirements-phase"
     },
     ".agents/skills/requirements-phase/agents/openai.yaml": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/graph.json": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/compile.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/grill.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/plan-join.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/projection.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/result.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/router.md": {
+      "artifact": "copied",
+      "item": "skill-requirements-phase"
+    },
+    ".agents/skills/requirements-phase/phases/spec-join.md": {
       "artifact": "copied",
       "item": "skill-requirements-phase"
     },
@@ -1655,6 +2206,14 @@
       "artifact": "copied",
       "item": "skill-retro-phase"
     },
+    ".agents/skills/retro-phase/phases/distil-precedents.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/phases/judge-memory.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
     ".agents/skills/retro-phase/phases/mine.md": {
       "artifact": "copied",
       "item": "skill-retro-phase"
@@ -1668,6 +2227,10 @@
       "item": "skill-retro-phase"
     },
     ".agents/skills/retro-phase/references/run-state.md": {
+      "artifact": "copied",
+      "item": "skill-retro-phase"
+    },
+    ".agents/skills/retro-phase/scripts/harness-ticket.mjs": {
       "artifact": "copied",
       "item": "skill-retro-phase"
     },
@@ -1954,34 +2517,6 @@
     ".agents/skills/tdd/tests.md": {
       "artifact": "copied",
       "item": "skill-tdd"
-    },
-    ".agents/skills/to-factory/SKILL.md": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
-    },
-    ".agents/skills/to-factory/references/fixtures/delivery-overlap.list-runs.json": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
-    },
-    ".agents/skills/to-factory/references/fixtures/file-conflict-only.list-runs.json": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
-    },
-    ".agents/skills/to-factory/references/fixtures/no-overlap.list-runs.json": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
-    },
-    ".agents/skills/to-factory/references/fixtures/orchestrator-overlap.list-runs.json": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
-    },
-    ".agents/skills/to-factory/references/land.md": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
-    },
-    ".agents/skills/to-factory/references/tools.md": {
-      "artifact": "copied",
-      "item": "skill-to-factory"
     },
     ".agents/skills/vercel-composition-patterns/AGENTS.md": {
       "artifact": "copied",
@@ -2773,6 +3308,7 @@
       "react",
       "requirements",
       "research",
+      "shadcn",
       "subagents",
       "tanstack-query",
       "typescript"

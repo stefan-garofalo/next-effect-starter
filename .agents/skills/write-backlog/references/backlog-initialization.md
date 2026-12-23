@@ -25,7 +25,7 @@ Reconcile this complete product context:
 - business objectives
 - target users
 - product boundaries
-- existing Product Map
+- existing Backlog Map
 - durable constraints and non-goals
 - operating rules
 - owner
@@ -67,7 +67,7 @@ structural change.
 
 Create or preserve exactly these semantic views:
 
-- **Product Map**: Product Area → Initiative → Epic, showing the existing
+- **Backlog Map**: Product Area → Initiative → Epic, showing the existing
   product shape without Story or Task noise.
 - **Roadmap**: ordered `V*` milestone iterations, with Story and Task progress
   rolled up to Epic and Initiative outcomes.

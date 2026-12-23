@@ -12,6 +12,7 @@ Devpunks keeps the upstream vertical red-green loop and co-located testing refer
 
 ## Local adaptations
 
+- Test retention after GREEN in `high-signal-tests.md` draws on the regression and user-impact criteria in [T3 Code testing guidance](https://github.com/pingdotgg/t3code/blob/300d889711496ad80d498a62aed7de7afbe32be8/docs/internals/15_testing.md#L5-L17). Overlap and authorized removal use `make-tsuite`.
 - `properties.md`: Property Patterns, slice order, generator rules, Pinned Replay, run policy, stateful properties, and the Form values.
 - `sensitivity.md`: the Sensitivity Proof procedure; a test that never failed is not evidence.
 - The Tautological anti-pattern in `high-signal-tests.md`, adapted from upstream `59db609` (`skills/engineering/tdd/SKILL.md`).

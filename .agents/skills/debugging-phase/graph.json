@@ -92,13 +92,12 @@
       "title": "Ship",
       "inputs": [
         "the evidence record and the Triage Record",
-        "the Bug ticket",
-        "in a Factory Run, the land reference that the first message carries"
+        "the Bug ticket"
       ],
       "outputs": [
         "`done`: the fix is merged, verified on the Environment Target, and the Bug is closed.",
-        "`complete`: outside a Factory Run, the pull request is open and the review command is handed to the human.",
-        "`blocked`: a pipeline, merge or `write-backlog` write fails after the land reference's own retries; the record names it."
+        "`complete`: the pull request is open and the review command is handed to the human.",
+        "`blocked`: a post-merge pipeline or a `write-backlog` write fails; the record names it."
       ]
     },
     {
@@ -137,6 +136,20 @@
     {
       "id": "fixed",
       "kind": "terminal"
+    }
+  ],
+  "extensionPoints": [
+    {
+      "id": "on-question",
+      "firesAt": "`diagnose` exit `human_steering_required` (standalone: the next action exceeds the run's bounds); Routing Order 11 before terminal `human_steering_required`"
+    },
+    {
+      "id": "on-checkpoint",
+      "firesAt": "none"
+    },
+    {
+      "id": "on-terminal",
+      "firesAt": "terminal `done`, `fixed`, `returned` or `human_steering_required`"
     }
   ],
   "edges": [
@@ -203,7 +216,7 @@
     {
       "from": "router",
       "to": "fixed",
-      "when": "Bug entry whose ship outcome is `complete`, with the pull request open outside a Factory Run: terminal `fixed`."
+      "when": "Bug entry whose ship outcome is `complete`, with the pull request open: terminal `fixed`."
     },
     {
       "from": "router",

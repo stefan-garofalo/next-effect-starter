@@ -5,18 +5,19 @@ write them; this file defines their location and fields.
 
 ## Durable Artifacts
 
-The grill keeps two files:
+The grill keeps two files and one diagram per round:
 
 - `<wiki-root>/content/docs/project/grilling/<topic>-grill-log.md`
 - `<wiki-root>/content/docs/project/grilling/<topic>-grill-status.md`
+- `<wiki-root>/content/docs/project/grilling/<topic>-rounds/r<N>.html`,
+  written by `checkpoint` ([Closed Rounds](#closed-rounds))
+- in an [Orchestrated Track](../SKILL.md#orchestrated-track), one
+  [round file](#round-file) per round, written by `round`
 
 It reads, and never writes, the Brainstorm Brief at
 `<wiki-root>/content/docs/project/grilling/<topic>-brainstorm-brief.md`.
 
-Resolve `<wiki-root>` the same way as `docs-ingest-phase`:
-
-- monorepo: `apps/wiki`
-- single-repo: `wiki`
+Resolve `<wiki-root>` the same way as `docs-ingest-phase`: the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists).
 
 Before writing, read `<wiki-root>/AGENTS.md`. The grilling artifacts live in the routed project wiki because `/docs/project` owns useful grill context and maintenance/project records.
 
@@ -26,6 +27,29 @@ The log is the durable decision record. The status file is the branch
 dashboard, round and frontier state, required-call evidence, gate outcomes, and
 active grill glossary. `$domain-modeling` uses that glossary as its working
 persistence until explicit closure.
+
+## Round File
+
+`.devpunks/requirements-phase/<topic>/r<N>-round.md`, outside the wiki, one
+per escalated round. It carries everything the Orchestrator needs to answer
+without reading the thread:
+
+```md
+# <Topic> R<N> (L<n>)
+
+## Q<id>: <short name>
+
+- Question: <one decision>
+- Options:
+  - A (recommended): <choice> — <what it causes>
+  - B: <choice> — <what it causes>
+- Recommendation: A — <one-line reason>
+- Rests on: <Source decision, Amendment or question ids, or none>
+- Depends on: <the Track and contract it needs, or none>
+```
+
+A confirmation round has one question: `Q-close: confirm and close`, with the
+persisted understanding summarized in its Question line.
 
 ## Routed Wiki Contract
 
@@ -64,7 +88,7 @@ Prerequisites:
 
 Altitude: L1 | L2 | L3
 
-Source: user | Brainstorm Brief | auto-pinned default | autonomous decision (in-bounds | out-of-bounds)
+Source: user | Brainstorm Brief | auto-pinned default | autonomous decision (in-bounds | out-of-bounds) | interrupt answer (<role>, <batch id>)
 
 Evidence: <artifacts and evidence behind an autonomous decision>
 
@@ -83,7 +107,10 @@ Omit `Source:` for a user answer, `Evidence:` for any source other than
 An `autonomous decision` entry is an
 [Autonomous Decision](../../delivery-phase/SKILL.md#afk) made inside AFK
 `delivery-phase` ([Inside AFK Delivery](../SKILL.md#inside-afk-delivery)); it
-counts as an accepted answer.
+counts as an accepted answer. An `interrupt answer` entry records the answer
+to a question of an Interrupt Batch in a decorated run: `<role>` is the role
+the batch went to (for example `Technical Owner`), and `<batch id>` is the id
+the batch received when it was raised. It counts as an accepted answer.
 
 For a technical question, preserve the grounding and accepted scope beside the decision:
 
@@ -134,8 +161,10 @@ Omit unused fields. If a later answer changes the glossary, add a superseding en
 
 `Checkable as` names how a test can check the axiom; `<Property Pattern>` is
 one of the [Property Patterns](../../tdd/properties.md#property-patterns).
-Axioms carry no id; `create-spec` carries each checkable axiom into a Spec
-Invariant.
+Record each axiom without an id in the log entry and the status Glossary; the
+glossary page writer gives it its `AX-<n>` when it publishes the page, by
+[wiki output](wiki-output.md). `create-spec` carries each checkable axiom into
+a Spec Invariant.
 
 On explicit closure, add a `## Closure` section with the quoted
 shared-understanding confirmation, the quoted closure, and the handoff. Inside
@@ -174,10 +203,25 @@ reached through precision inputs names its evidence anchors.
 - Auto-pin: authorized R<N> | authorized R<N> (AFK delivery) | not authorized
 - Conservative closure: requested R<N> | not requested
 - Compile gaps: <gap summary> -> Q<N> | none
+- Decorators: <decorator> | none
 ```
 
 `R<N>` is the latest round id at the time of the record; `R0` precedes the
 first round.
+
+### Closed Rounds
+
+```md
+## Closed Rounds
+
+| Round | Altitude | Questions | Answer | Diagram |
+| --- | --- | --- | --- | --- |
+| R<N> | L1 | Q<N>–Q<M> | <answer summary> | `<topic>-rounds/r<N>.html` |
+```
+
+`checkpoint` adds one row per round that has a recorded answer and replaces
+it when the round is checkpointed again. `Diagram` names the round diagram
+path relative to the grilling folder.
 
 ### Current Round
 
@@ -201,7 +245,9 @@ this round's questions in any state; it is the stable mapping between the live
 round and durable question ids. `Current frontier` names only the questions
 this round asks, all at `Altitude`. `State` is `unanswered`, `answered`,
 `parked`, or `deferred`. A fact prerequisite reads `fact: <request>
-requested | reported`.
+requested | reported`. In a decorated run, a question that waits in an open
+Interrupt Batch has the prerequisite `interrupt: <batch id> raised` until the
+batch closes.
 
 ### Required Calls
 
@@ -217,6 +263,7 @@ requested | reported`.
 - flow-lenses: R<N> run — <candidate gaps -> Q ids | none>
 - expand: R<N> run — <new Q ids at the round Altitude | none>
 - level derivation: R<N> run — <branch L<N+1> Q ids> | not due
+- diagram: R<N> run — <topic>-rounds/r<N>.html
 
 ### Close
 
@@ -227,10 +274,10 @@ requested | reported`.
 
 `round` writes the `grilling`, `wait-what`, `show-me`, and optional
 `wayfinder` lines; `checkpoint` writes the `domain-modeling`, `flow-lenses`,
-`expand`, and `level derivation` lines. A call that could not run reads
-`<call>: R<N> missing — <reason>`. A round's record is complete when every
-line is `run` or `not due`. Inside AFK `delivery-phase`, the `wait-what` and
-`show-me` lines read `<call>: R<N> not due — AFK delivery`.
+`expand`, `level derivation`, and `diagram` lines. A call that could not run
+reads `<call>: R<N> missing — <reason>`. A round's record is complete when
+every line is `run` or `not due`. Inside AFK `delivery-phase`, the
+`wait-what` and `show-me` lines read `<call>: R<N> not due — AFK delivery`.
 
 ### Technical Grounding
 

@@ -420,3 +420,15 @@ Next suggested route: none
 Blockers: none
 
 Resume identity: none
+
+## Repair Outcome: Orchestrated Track
+
+Trigger: the orchestrator-phase Grill Desk (2026-12-10).
+
+Artifacts: `SKILL.md` Orchestrated Track map (outranks Inside AFK Delivery);
+`references/artifact-output.md` Round File; pointers in `phases/round.md`,
+`phases/checkpoint.md` and `phases/close.md`; `graph.json` regenerated. No
+gate or route changed: an escalated round stops at the same checkpoint as a
+human round.
+
+Validation: `graph-json.mjs check` exits 0.

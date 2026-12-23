@@ -62,9 +62,19 @@ and diagrams instead of copying them. Retain confirmed rationale; never infer it
 Carry every grill axiom whose `Checkable as` hint is not `not-checkable` into
 `## Spec Invariants`, one row each. `create-spec` assigns `INV-nnn` ids like
 `OUT`/`AC` codes: preserve, retire and never reuse them under the same rules.
-Each row's `Source (Q anchor)` links its source grill question. Done when every
-checkable axiom has exactly one row, or the section reads `none` because no
-checkable axiom exists.
+Each row's `Source (Q anchor)` links its source grill question.
+
+Each row's `Axiom` cell cites the axiom by its glossary key,
+`<glossary page>#AX-<n>`, for example
+`domain-glossary.mdx#AX-3`. Only the glossary page owns
+`AX-<n>`; read the number there and never mint one. An axiom with no number yet
+gets `<glossary page> axiom <position>; AX-<n> at next glossary edit`, where
+`<position>` is its 1-based place in the page's `## Axioms` list. The next
+compile after that glossary edit replaces the cell with the glossary key.
+
+Done when every checkable axiom has exactly one row and each row's `Axiom` cell
+holds its glossary key or its page and position, or the section reads `none`
+because no checkable axiom exists.
 
 ## Dependency output contract
 

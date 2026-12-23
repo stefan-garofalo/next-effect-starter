@@ -22,7 +22,8 @@ silently renaming them.
    - Inspect local backlog clues after that: existing specs, issue matrices, backlog markdown, project docs, and `.devpunks` metadata.
    - Treat remote backlog evidence and local clues as equally important and mandatory when available.
    - If either lane is missing or inaccessible, ask the developer for the backlog location or access path before assuming no backlog exists.
-4. Build and persist the Project Map before asking developer questions.
+4. Read [references/project-reconstruction.md](references/project-reconstruction.md)
+   and run its Project Map step under its Discovery Depth rules.
 5. Run a targeted `requirements-grill` against the Project Map for project-wide
    reconstruction decisions.
 6. Activate `write-backlog`'s backlog-initialization branch to reconcile the
@@ -43,12 +44,6 @@ silently renaming them.
    compiled pair is retained and the backlog delta returns blocked without
    provider mutation. Onboarding never invokes a Finder implicitly and does not
    create higher-level placement.
-
-## Discovery Depth
-
-Inspect entrypoints, routes/pages, commands, API handlers, schemas/models, tests, config/env examples, and existing docs.
-
-Do not deep-read every implementation file by default. Deep-read implementation files only when needed to explain a flow, resolve a contradiction, or map a data boundary.
 
 ## Targeted Grill
 

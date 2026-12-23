@@ -59,7 +59,7 @@ Publish each accepted domain context's glossary at:
 
 `<wiki-root>/content/docs/project/domains/<context>-glossary.mdx`
 
-Synthesize it from the active grill glossary after `$domain-modeling`'s final consistency pass. The grill log remains the decision trail.
+Synthesize it from the active grill glossary after `$domain-modeling`'s final consistency pass. The grill log remains the decision trail. When you write the page, give each new axiom the next free `AX-<n>` on that page and number every axiom on it that has none, by the [axiom id rules](../../domain-modeling/GLOSSARY-FORMAT.md#axiom-ids); keep every id already on the page, retired ids included.
 
 Point `$domain-modeling` at the published pages through the repository-root `GLOSSARY-MAP.md` in the [map format](../../domain-modeling/GLOSSARY-FORMAT.md#single-vs-multi-context-repos): create it if absent, then add or update one `## Contexts` line per published context:
 

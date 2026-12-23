@@ -53,7 +53,7 @@ Each worker brief should require:
 7. recovering code-before-RED by writing the intended public-result RED test and marking `tdd_status: recovered`, not by using `reason_not_testable`
 8. recording an explicit `reason_not_testable` plus exact alternative verification when the task is not a good TDD candidate
 9. treating RED-phase tests or the approved non-testable verification plan as the implementation contract
-10. not weakening or removing tests unless requirements changed
+10. applying [test retention](../../tdd/high-signal-tests.md#decide-retention-after-green) after GREEN, preserving existing coverage unless a requirements change or an authorized, evidenced removal permits a cut
 11. implementing only the assigned task scope and satisfying all acceptance criteria
 12. running `$simplify` on the task's changed code once GREEN, so the validation below proves the simplified code
 13. running the exact task validation evidence before returning, scoped by [validation-scope.md](validation-scope.md); broader checks only on its broadening triggers

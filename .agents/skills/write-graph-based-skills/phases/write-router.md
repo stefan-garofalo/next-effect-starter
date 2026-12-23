@@ -11,6 +11,8 @@ Select when bounds, state, and authority are complete while the target root boot
 - Write or repair the target `phases/router.md` so it derives the next route from current evidence, active obligations, current artifacts, and committed handoffs.
 - Make cold resume independent of transcript continuity.
 - Return exactly one selected gate, terminal, checkpoint, or blocked outcome for every legal state.
+- Declare the target router's [Extension Points](../references/authoring-contract.md#extension-points) table.
+- For a decorated target, keep the bootstrap step that loads each decorator, and evaluate decorator rows only as the [Decorator Skills](../references/authoring-contract.md#decorator-skills) contract allows.
 - Preserve the [human steering terminal](../references/authoring-contract.md#human-steering-terminal)
   with its defined resumption conditions.
 - Preserve the target's intentional invocation policy.
@@ -20,6 +22,7 @@ Select when bounds, state, and authority are complete while the target root boot
 - The target root contains no executable gate body.
 - The target router resolves every legal state and conflict to exactly one output.
 - Every selected gate filename is a flat path under target `phases/`.
+- The target router has the Extension Points table with the `on-question`, `on-checkpoint`, and `on-terminal` rows.
 
 ## Durable Phase Outcome
 

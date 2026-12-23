@@ -84,6 +84,20 @@
     }
   ],
   "outcomes": [],
+  "extensionPoints": [
+    {
+      "id": "on-question",
+      "firesAt": "the `grilling` conversation; `human-steering` exit `human_steering_required`"
+    },
+    {
+      "id": "on-checkpoint",
+      "firesAt": "`reconcile` exit `approval_required`"
+    },
+    {
+      "id": "on-terminal",
+      "firesAt": "`human-steering` exit `human_steering_required`; `return-target` exit `bounded_result_returned`"
+    }
+  ],
   "edges": [
     {
       "from": "router",

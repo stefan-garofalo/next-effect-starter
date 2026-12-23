@@ -4,7 +4,7 @@ This is the graph-authoring record for the `write-graph-based-skills` Create
 run on `orchestrator-phase`. It is separate from the runtime Track Ledger
 defined in [references/ledger.md](references/ledger.md).
 
-Authority: the closed grill in `wearedevpunks/harness-intelligence`,
+Authority: the closed grill in the source repository,
 `apps/wiki/content/docs/project/grilling/orchestrator-phase-grill-log.md`
 (Q1–Q48 and the R6 module decisions), its status file and brainstorm brief.
 
@@ -180,18 +180,18 @@ Blockers: none
 
 Resume identity: none
 
-## Repair Outcome: Siblings and Factory Host Binding
+## Repair Outcome: Siblings and Host Binding
 
 Phase: repair (router, intake, listen, merge, ship, spawn, split, settle)
 
 Status: complete
 
-Scope: Software Factory AC-150, AC-151 and Spec Invariant INV-003 (no
-Orchestrator Run commands another's Tracks); grill Q86, Q89, Q121.
+Scope: sibling Orchestrator Runs (no Orchestrator Run commands another's
+Tracks) and the remote host binding.
 
 Artifacts: `SKILL.md` Siblings; `references/ledger.md` Current gate,
 Siblings, agreement check, sibling `Depends on`, Remote Track Thread;
-`references/hosts.md` Factory binding, relay Capability, Relay Envelope and
+`references/hosts.md` remote host binding, relay Capability, Relay Envelope and
 command verbs; `references/track-brief.md`; `references/report.md`;
 `graph.json` regenerated.
 
@@ -205,10 +205,58 @@ exits 0; host tool names occur only in `references/hosts.md`.
 | Ready Track whose agreement does not hold | merge `waiting_agreement`; the sibling's `status` line → listen → merge | rows 12, 11, 12 | Yes |
 | Landed Track whose deploy agreement does not hold | ship `waiting_agreement` | row 13 | Yes |
 | Sibling sends a command verb | listen records `rejected_command`; no Track moves | row 11 | Yes |
-| Remote Track adopt in the factory | spawn sends `brief` through the relay; its `track-line` lines → listen | rows 10, 11 | Yes |
+| Remote Track adopt on a remote host | spawn sends `brief` through the relay; its `track-line` lines → listen | rows 10, 11 | Yes |
 
 Next suggested route: none
 
 Blockers: none
 
 Resume identity: none
+
+## Repair Outcome: Grill Desk
+
+Trigger: one full-cycle run (2026-12-05) grilled 13
+requirements Tracks in parallel. The human answered about 50 decision items
+out of about 575 questions; the Orchestrator closed the rest by digest,
+cross-Track consistency calls, Amendments and L3 authority. The skill had no
+home for that work: Tracks asked the human in their own threads, answers lived
+only in the transcript, and one human-owned round went unseen.
+
+Artifacts: `phases/answer.md` (new gate); `phases/router.md` row 12 and the
+`on-question` and `on-checkpoint` firing points; `phases/listen.md` (round
+lines, `requirements done` hand-off, `decision` answers, Rounds liveness);
+`phases/settle.md` (Fold); `references/grill-desk.md` (new);
+`references/ledger.md` (Rounds, `decision` kind, `shaping` scope);
+`references/charter.md` (Grill section); `references/report.md`;
+`references/track-brief.md`; `SKILL.md` (Grill Desk, fourth human wait);
+`graph.json` regenerated. Sibling skills: `on-question` (Orchestrated mode,
+ranked first), `requirements-grill` (Orchestrated Track map, round file),
+`requirements-phase` (Orchestrated Track lines, own folder, no PR).
+
+Decisions (human, 2026-12-10): a Track question escalates to the Orchestrator,
+which picks the path; Orchestrated outranks Decorated; amendments live in
+`grill.md` during the run and fold into their Source through a Track PR; one
+`answer` gate above `merge`; the desk is on by default; digests stay in chat;
+`shaping` stays, with Rounds rows; the Orchestrator confirms closure when every
+human-altitude question came from the human.
+
+Validation: `node apps/cli/skills/agnostic/docs/write-graph-based-skills/scripts/graph-json.mjs check`
+exits 0 for this skill, `requirements-phase` and `requirements-grill`;
+`check-decorator` exits 0 for each Decorator Skill of that time.
+
+| Scenario | Predicted route | Derived route | Match |
+| --- | --- | --- | --- |
+| Track line `round posted` | listen adds a Rounds row `open`; answer runs cluster Workers, exits `classifying` | rows 11, 12 | Yes |
+| Worker result for a `classifying` row | listen records it; answer settles, asks or relays | rows 11, 12 | Yes |
+| Only Orchestrator-owned questions in the round | answer writes Answers and relays, exits `relayed` | row 12 | Yes |
+| A human-owned `judgement` question | answer opens a `decision` item, reports, exits `asked` | row 12 | Yes |
+| Human answers every `decision` item of a row | listen records the answers; answer writes Amendments, relays | rows 11, 12 | Yes |
+| Track line `requirements done` | listen writes `delivering`, sends the Charter hand-off line | row 11 | Yes |
+| Last requirements Track nears settle with unfolded Amendments | settle sends the Fold need | row 16 | Yes |
+
+Next suggested route: none
+
+Blockers: none
+
+Resume identity: none
+

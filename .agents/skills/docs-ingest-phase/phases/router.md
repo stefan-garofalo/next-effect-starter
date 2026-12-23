@@ -48,3 +48,11 @@ Report:
 - wiki contract status: resolved, or each gap
 - path file to load next
 - blocker question if no path can be selected safely; inside AFK `delivery-phase`, the Autonomous Decision that selected the path
+
+## Extension Points
+
+| Point           | Fires at                                                                                                                  | Evidence passed                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `on-question`   | Routing Order 1 scope question; Routing Order 3 target-reader question; the `public-docs` Fragment Sufficiency Checkpoint | the request; the source artifacts; the resolved wiki contract or its gaps; the fragments |
+| `on-checkpoint` | none                                                                                                                      | none                                                                                     |
+| `on-terminal`   | the no-op report; the gap report stop; the last branch outcome                                                            | the router Output report; the branch outcome; the gap report                             |

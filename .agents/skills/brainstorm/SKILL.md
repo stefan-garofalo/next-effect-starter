@@ -42,6 +42,11 @@ Completion: all six items are present, every claim has an anchor or an
 explicit unknown, and the Brief reflects every acceptance, rejection, and
 preference so far.
 
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
+
 ## Exits
 
 Exactly two:

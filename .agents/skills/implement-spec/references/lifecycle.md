@@ -10,10 +10,11 @@ shared lifecycle rules remain here.
 
 ## 1. Require the current agent-ready Architecture/SPEC pair
 
-Execution must stay grounded in the first matching spec folder:
+Execution must stay grounded in the first matching spec folder, where
+`<wiki-root>` is the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists):
 
-1. `apps/wiki/content/docs/project/specs/<domain>/<spec>/`
-2. `apps/wiki/specs/<domain>/<spec>/`
+1. `<wiki-root>/content/docs/project/specs/<domain>/<spec>/`
+2. `<wiki-root>/specs/<domain>/<spec>/`
 3. `docs/specs/<domain>/<spec>/`
 
 Required files:
@@ -50,7 +51,7 @@ Normalize to the containing spec folder before doing any work.
 
 Read, in this order:
 
-1. `apps/wiki/AGENTS.md`
+1. `<wiki-root>/AGENTS.md`
 2. `<resolved-spec-folder>/ARCHITECTURE.md`
 3. `<resolved-spec-folder>/SPEC.md`
 4. `<resolved-spec-folder>/PLAN.md`
@@ -95,8 +96,8 @@ Persistent implementation drift belongs in one item file per debt:
 
 `<wiki-root>/content/docs/project/tech-debt/<domain>/<spec>/<debt-slug>.md`
 
-`<wiki-root>` is the wiki location declared in the project wiki contract
-(`apps/wiki` by default). The spec's item files form its ledger; each item file
+`<wiki-root>` is the wiki location declared in the project wiki contract, else
+the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists). The spec's item files form its ledger; each item file
 is one canonical `resolve-debt-phase` input.
 
 The ledger is not a dumping ground for avoidable "later" work.
@@ -143,6 +144,7 @@ Create an item file only for debt that must survive the run.
 - Worker routing must be available before implementation begins; otherwise repair it or report the blocker.
 - Treat every `tdd_target` as required RED-first behavior, never optional guidance.
 - Treat `tdd_status`, `red_command`, `expected_red_failure`, `green_command`, `reason_not_testable`, `red_evidence`, `green_evidence`, `test_form`, `invariant_refs`, and `sensitivity_evidence` as the task completion contract.
+- At the Task Gate, apply [test retention](../../tdd/high-signal-tests.md#decide-retention-after-green) to changed tests and temporary proof. When a temporary case was removed, keep its RED/GREEN evidence and verify that the final validation command still runs the intended checks.
 - At each Task Gate, run `git diff --quiet` on every file named by a recorded Mutant in `sensitivity_evidence`, and block the task while a Mutant remains.
 - For `sensitivity_evidence: parent_required`, the parent runs the Sensitivity Proof itself per [tdd/sensitivity.md](../../tdd/sensitivity.md) and records it before the Task Gate passes.
 - Treat `codebase_design_notes` as required design context for code-structure changes. Verify the implemented interface, seam, adapter strategy, and test surface match it, or update the notes with the real decision.

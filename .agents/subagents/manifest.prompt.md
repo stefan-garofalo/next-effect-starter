@@ -18,6 +18,7 @@ Tailor `.agents/subagents/manifest.mjs` to this repository. `hi` writes the mani
 - `react`
 - `requirements`
 - `research`
+- `shadcn`
 - `subagents`
 - `tanstack-query`
 - `typescript`

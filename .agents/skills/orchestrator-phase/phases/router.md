@@ -48,11 +48,12 @@ Evaluate top to bottom and return the first matching row.
 | 9 | The run has a Charter and no Track rows | [`split.md`](split.md) |
 | 10 | A Track is `proposed`, or an adopt is pending | [`spawn.md`](spawn.md) |
 | 11 | The event is a Track line, a sibling message, a PR event, a Worker result, or a human reply not yet in the Ledger Events | [`listen.md`](listen.md) |
-| 12 | A Track is `ready` at a recorded commit, or an integration sync, rebase or release is due | [`merge.md`](merge.md) |
-| 13 | A Track is `landed` and a Charter target still needs its release or deploy | [`ship.md`](ship.md) |
-| 14 | A Track is `shipped` without verification evidence for that landing | [`verify.md`](verify.md) |
-| 15 | A Track is `verified`, or the last live Track settled and the go-solo check is due | [`settle.md`](settle.md) |
-| 16 | Nothing is due | checkpoint `listening` |
+| 12 | A Rounds row is `open`, a `classifying` row has its Worker result recorded, or every `decision` item of an `asked` row is answered | [`answer.md`](answer.md) |
+| 13 | A Track is `ready` at a recorded commit, or an integration sync, rebase or release is due | [`merge.md`](merge.md) |
+| 14 | A Track is `landed` and a Charter target still needs its release or deploy | [`ship.md`](ship.md) |
+| 15 | A Track is `shipped` without verification evidence for that landing | [`verify.md`](verify.md) |
+| 16 | A Track is `verified`, or the last live Track settled and the go-solo check is due | [`settle.md`](settle.md) |
+| 17 | Nothing is due | checkpoint `listening` |
 
 Return `checkpoint` `listening` as the end of the turn: the next event
 re-enters this router.
@@ -65,3 +66,11 @@ re-enters this router.
   the conflicting evidence.
 - checkpoint: `listening` ends the turn.
 - gate: load exactly that flat phase file.
+
+## Extension Points
+
+| Point           | Fires at                                                                                           | Evidence passed                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `on-question`   | `merge` or `ship` opens a Needs-you item at a Human Gate; `answer` opens a `decision` item; `listen` or `spawn` opens an access item | `ledger.md` with the Needs-you item; `charter.md` with its Human Gates  |
+| `on-checkpoint` | checkpoint `listening`; `merge` or `ship` exit checkpoint `gated`; `answer` exits checkpoint `asked` | `ledger.md`; the latest Ledger Events line                              |
+| `on-terminal`   | terminal `human_steering_required` or `run_not_orchestrating`                                      | `ledger.md` and `charter.md`; the open access items or the final report |

@@ -36,7 +36,7 @@ If the current code already passes the new test, do not fake RED. Isolate the pr
 
 **Core principle**: Tests should verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't.
 
-For test selection and assertions, use [high-signal-tests.md](high-signal-tests.md): keep tests only when they prove durable product or capability behavior through an owned public seam.
+For test selection, assertions and retention after GREEN, read [high-signal-tests.md](high-signal-tests.md).
 
 **Good tests** are integration-style: they exercise real code paths through public APIs. They describe _what_ the system does, not _how_ it does it. A good test reads like a specification - "user can checkout with valid cart" tells you exactly what capability exists. These tests survive refactors because they don't care about internal structure.
 
@@ -118,6 +118,8 @@ Rules:
 - Don't anticipate future tests
 - Keep tests focused on observable behavior
 - Record `red_evidence` and `green_evidence` before claiming completion
+
+After GREEN, apply [test retention](high-signal-tests.md#decide-retention-after-green) before completing the task.
 
 The loop ends at GREEN. Refactoring belongs to the per-task `$simplify` step and to review.
 

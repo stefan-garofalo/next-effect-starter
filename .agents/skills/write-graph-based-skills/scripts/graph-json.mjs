@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Produces and checks `graph.json` for a graph-based skill. `parseGraph` is pure;
-// the command shell at the bottom reads and writes files.
+// Produces and checks `graph.json` for a graph-based skill, and checks a Decorator
+// Skill's Attachments tables against the graphs of its targets. `parseGraph` and
+// `attachmentProblems` are pure; the command shell at the bottom reads and writes files.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +17,7 @@ import { fileURLToPath } from "node:url";
  */
 /** @typedef {{ id: string, kind: OutcomeKind }} Outcome */
 /** @typedef {{ from: "router", to: string, when: string }} Edge */
+/** @typedef {{ id: string, firesAt: string }} ExtensionPoint */
 /**
  * @typedef {object} Graph
  * @property {1} schemaVersion
@@ -23,6 +25,7 @@ import { fileURLToPath } from "node:url";
  * @property {string} router
  * @property {Gate[]} gates
  * @property {Outcome[]} outcomes
+ * @property {ExtensionPoint[]} [extensionPoints] Rows of the router's Extension Points table; absent without the table.
  * @property {Edge[]} edges
  */
 /**
@@ -32,7 +35,8 @@ import { fileURLToPath } from "node:url";
  *   | { kind: "paragraph", text: string }} Block
  */
 
-const USAGE = "usage: graph-json.mjs generate <skill-dir> | check <skill-dir...>";
+const USAGE =
+  "usage: graph-json.mjs generate <skill-dir> | check <skill-dir...> | check-decorator <decorator-dir>";
 const HEADING = /^(#{1,6})\s+(.*)$/u;
 const ITEM = /^(\s*)(?:[-*]|\d+\.)\s+(.*)$/u;
 const FENCE = /^\s*(?:```|~~~)/u;
@@ -41,6 +45,12 @@ const OUTCOME = /(?<![\w`])(terminal|blocked|checkpoint)\s+((?:`[a-z][a-z0-9_]*`
 const OUTCOME_ID = /`([a-z][a-z0-9_]*)`/gu;
 const INPUTS_HEADING = /^inputs\b/iu;
 const OUTPUTS_HEADING = /^(?:declared exits|exits?|outputs?|output contract|completion state|completion)$/iu;
+const EXTENSION_POINTS_HEADING = /^extension points$/iu;
+const ATTACHMENTS_HEADING = /^attachments$/iu;
+const NAMED_POINTS = new Set(["on-question", "on-checkpoint", "on-terminal"]);
+const GATE_POINTS = new Set(["before-gate", "after-gate"]);
+/** The reserved Attachments target of a run with no phase skill, such as a Scheduled Run. */
+const RUN_TARGET = "run";
 
 /** Splits markdown into headings, list items, table rows and paragraphs; skips fenced code. @param {string} markdown */
 const blocksOf = (markdown) => {
@@ -119,12 +129,34 @@ const conditionOf = (block, gateIds) => {
   return plain(cells.length === 0 ? block.text : cells.join(" | "));
 };
 
+/** Blocks of the first section whose heading matches, or undefined without one. @param {Block[]} blocks @param {RegExp} heading */
+const sectionOf = (blocks, heading) => {
+  const start = blocks.findIndex((block) => block.kind === "heading" && block.level > 1 && heading.test(block.text));
+  if (start === -1) return undefined;
+  const end = blocks.findIndex((block, index) => index > start && block.kind === "heading");
+  return blocks.slice(start + 1, end === -1 ? undefined : end);
+};
+
+/**
+ * Data rows of the first table in a section, each as cells keyed by header text, or
+ * undefined without a table. Separator rows are dropped.
+ * @param {Block[]} section @returns {Record<string, string>[] | undefined}
+ */
+const tableOf = (section) => {
+  const [header, ...rows] = section
+    .flatMap((block) => (block.kind === "row" ? [cellsOf(block.text)] : []))
+    .filter((cells) => !cells.every((cell) => /^:?-+:?$/u.test(cell)));
+  if (header === undefined) return undefined;
+  return rows.map((cells) => Object.fromEntries(header.map((name, index) => [name.toLowerCase(), cells[index] ?? ""])));
+};
+
+/** A table cell without its backticks. @param {string | undefined} cell */
+const bare = (cell) => (cell ?? "").replaceAll("`", "").trim();
+
 /** Items of the first section whose heading matches: top-level list items, else paragraphs. @param {Block[]} blocks @param {RegExp} heading */
 const sectionItems = (blocks, heading) => {
-  const start = blocks.findIndex((block) => block.kind === "heading" && block.level > 1 && heading.test(block.text));
-  if (start === -1) return [];
-  const end = blocks.findIndex((block, index) => index > start && block.kind === "heading");
-  const section = blocks.slice(start + 1, end === -1 ? undefined : end);
+  const section = sectionOf(blocks, heading);
+  if (section === undefined) return [];
   const items = section.flatMap((block) => (block.kind === "item" ? [block] : []));
   const indent = Math.min(...items.map((item) => item.indent));
   const chosen = items.length > 0 ? items.filter((item) => item.indent === indent) : section.filter((block) => block.kind === "paragraph");
@@ -140,12 +172,17 @@ const sectionItems = (blocks, heading) => {
  */
 export const parseGraph = ({ skill, router, gates }) => {
   const gateIds = new Set(Object.keys(gates).map((file) => file.replace(/\.md$/u, "")));
+  const routerBlocks = blocksOf(router);
+  const pointsSection = sectionOf(routerBlocks, EXTENSION_POINTS_HEADING);
+  const extensionPoints = pointsSection && tableOf(pointsSection)?.map((row) => ({ id: bare(row.point), firesAt: plain(row["fires at"] ?? "") }));
   /** @type {Map<string, Outcome>} */
   const outcomes = new Map();
   /** @type {Map<string, Edge>} */
   const edges = new Map();
-  for (const block of blocksOf(router)) {
-    if (block.kind === "heading") continue;
+  // The Extension Points table names where a decorator attaches, not routes.
+  const pointBlocks = new Set(pointsSection);
+  for (const block of routerBlocks) {
+    if (block.kind === "heading" || pointBlocks.has(block)) continue;
     const found = routesIn(block.text, gateIds);
     for (const outcome of found.outcomes) {
       if (!outcomes.has(outcome.to)) outcomes.set(outcome.to, { id: outcome.to, kind: outcome.kind });
@@ -170,8 +207,51 @@ export const parseGraph = ({ skill, router, gates }) => {
       })
       .toSorted((a, b) => a.id.localeCompare(b.id)),
     outcomes: [...outcomes.values()],
+    ...(extensionPoints && { extensionPoints }),
     edges: [...edges.values()],
   };
+};
+
+/**
+ * The unresolved rows of one attachment file, `references/<target>.md` of a Decorator
+ * Skill. A row resolves when its point is a declared Extension Point of the target
+ * (target `-`; one of the three named points or a skill-specific `on-<event>` row),
+ * a gate point naming a gate of the target, or a named point on the reserved target
+ * `run`, which needs no graph.
+ * @param {{ target: string, attachments: string, graph: (() => Graph | string) }} source
+ *   `graph` returns the target's graph, or why it cannot be read; it is called only
+ *   when a row needs it.
+ * @returns {string[]} the problems; empty when every row resolves or the file has no `## Attachments` table.
+ */
+const attachmentProblems = ({ target, attachments, graph }) => {
+  const section = sectionOf(blocksOf(attachments), ATTACHMENTS_HEADING);
+  const rows = (section && tableOf(section)) ?? [];
+  /** @type {Graph | string | undefined} */
+  let loaded;
+  return rows.flatMap((row, index) => {
+    const point = bare(row.point);
+    const on = bare(row.target);
+    const label = `row ${index + 1} (${point} ${on})`;
+    /** @param {(graph: Graph) => string | undefined} test */
+    const against = (test) => {
+      loaded ??= graph();
+      const problem = typeof loaded === "string" ? loaded : test(loaded);
+      return problem === undefined ? [] : [`${label}: ${problem}`];
+    };
+    if (NAMED_POINTS.has(point) && on === RUN_TARGET) return [];
+    if (GATE_POINTS.has(point) && on === RUN_TARGET) return [`${label}: target ${RUN_TARGET} takes only on-question, on-checkpoint, or on-terminal`];
+    if (GATE_POINTS.has(point)) {
+      return against((g) => (g.gates.some((gate) => gate.id === on) ? undefined : `${target}/graph.json has no gate ${on}`));
+    }
+    if (point.startsWith("on-") && on === "-") {
+      return against((g) =>
+        g.extensionPoints?.some((declared) => declared.id === point) ? undefined : `${target}/graph.json declares no Extension Point ${point}`,
+      );
+    }
+    if (NAMED_POINTS.has(point)) return [`${label}: target must be - or ${RUN_TARGET} for ${point}`];
+    if (point.startsWith("on-")) return [`${label}: target must be - for ${point}`];
+    return [`${label}: unknown point ${point}`];
+  });
 };
 
 /** @param {{ from?: unknown, to?: unknown, when?: unknown }} edge */
@@ -202,8 +282,54 @@ const driftOf = (expected, actual) => {
     ...fields,
     ...compare("gate", expected.gates, actual.gates, (gate) => String(gate.id)),
     ...compare("outcome", expected.outcomes, actual.outcomes, (outcome) => `${String(outcome.kind)} ${String(outcome.id)}`),
+    ...compare("extension point", expected.extensionPoints ?? [], actual.extensionPoints, (point) => String(point.id)),
     ...compare("edge", expected.edges, actual.edges, edgeLabel),
   ];
+};
+
+/**
+ * The installed folder of a decorated skill: a folder named `name` that holds
+ * `graph.json`, searched under the skills root of the decorator. The skills root is
+ * the nearest ancestor folder named `skills` (such as `apps/cli/skills` or
+ * `.agents/skills`), else the decorator's parent folder. The shallowest match wins.
+ * @param {string} decoratorDir @param {string} name @returns {string | undefined}
+ */
+const installedSkill = (decoratorDir, name) => {
+  const parent = path.dirname(path.resolve(decoratorDir));
+  let root = parent;
+  while (path.basename(root) !== "skills" && path.dirname(root) !== root) root = path.dirname(root);
+  if (path.basename(root) !== "skills") root = parent;
+  const [found] = fs
+    .readdirSync(root, { recursive: true, encoding: "utf-8" })
+    .filter((file) => path.basename(file) === "graph.json" && path.basename(path.dirname(file)) === name)
+    .toSorted((a, b) => a.split(path.sep).length - b.split(path.sep).length);
+  return found === undefined ? undefined : path.join(root, path.dirname(found));
+};
+
+/** @param {string} decoratorDir @returns {string[]} the problems of every attachment file; empty when all rows resolve. */
+const checkDecorator = (decoratorDir) => {
+  const references = path.join(decoratorDir, "references");
+  if (!fs.existsSync(references)) return ["no references/ folder; not a Decorator Skill"];
+  return fs
+    .readdirSync(references)
+    .filter((name) => name.endsWith(".md"))
+    .toSorted()
+    .flatMap((name) => {
+      const target = name.replace(/\.md$/u, "");
+      return attachmentProblems({
+        target,
+        attachments: fs.readFileSync(path.join(references, name), "utf-8"),
+        graph: () => {
+          const dir = installedSkill(decoratorDir, target);
+          if (dir === undefined) return `no installed skill ${target} with a graph.json`;
+          try {
+            return /** @type {Graph} */ (JSON.parse(fs.readFileSync(path.join(dir, "graph.json"), "utf-8")));
+          } catch {
+            return `${target}/graph.json is not valid JSON`;
+          }
+        },
+      }).map((problem) => `references/${name} ${problem}`);
+    });
 };
 
 /** @param {string} dir */
@@ -265,6 +391,16 @@ const main = ([command, ...dirs]) => {
       process.stderr.write(`graph.json drift in ${dir}:\n${problems.map((problem) => `  - ${problem}\n`).join("")}`);
     }
     return failed ? 1 : 0;
+  }
+  if (command === "check-decorator" && dirs.length === 1) {
+    const dir = dirs[0] ?? "";
+    const problems = checkDecorator(dir);
+    if (problems.length === 0) {
+      process.stdout.write(`ok ${dir}\n`);
+      return 0;
+    }
+    process.stderr.write(`unresolved attachments in ${dir}:\n${problems.map((problem) => `  - ${problem}\n`).join("")}`);
+    return 1;
   }
   process.stderr.write(`${USAGE}\n`);
   return 2;

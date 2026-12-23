@@ -85,7 +85,7 @@ Organize them as one private artifact bundle per public-doc target or substantia
 
 Use routed human-facing private pages when the repo has a routed private docs surface. Use source-only private files as a fallback when it does not.
 
-Do not enforce a universal path such as `docs/public-docs`. The path is repo-bounded. In this repo, a natural location would be under the private project docs surface, such as `apps/wiki/content/docs/project/public-docs/<topic-or-page-slug>/`.
+Do not enforce a universal path such as `docs/public-docs`. The path is repo-bounded. In this repo, a natural location would be under the private project docs surface, such as `<wiki-root>/content/docs/project/public-docs/<topic-or-page-slug>/`, where `<wiki-root>` is the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists).
 
 ## Traceability
 

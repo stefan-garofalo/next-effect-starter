@@ -96,6 +96,24 @@
       "kind": "terminal"
     }
   ],
+  "extensionPoints": [
+    {
+      "id": "on-question",
+      "firesAt": "a pending question in a gate or inner step, before the local AFK action settles it as an Autonomous Decision; the router's unclear-goal reading"
+    },
+    {
+      "id": "on-checkpoint",
+      "firesAt": "none"
+    },
+    {
+      "id": "on-terminal",
+      "firesAt": "terminal `human_steering_required`; `closeout` exit `done`"
+    },
+    {
+      "id": "on-progress",
+      "firesAt": "each delivery checkpoint: in `implement`, each task start, Task Gate pass and block; in `closeout`, the PR-ready handover (step 7)"
+    }
+  ],
   "edges": [
     {
       "from": "router",

@@ -4,6 +4,23 @@
   "router": "phases/router.md",
   "gates": [
     {
+      "id": "answer",
+      "file": "phases/answer.md",
+      "title": "Answer",
+      "inputs": [
+        "the Rounds rows in those states and their round files",
+        "`grill.md`: Sources, Amendments, Seam owners, Answers",
+        "the Charter's Grill section",
+        "the `decision` Needs-you items and the human's recorded answers",
+        "the Grill Desk"
+      ],
+      "outputs": [
+        "`complete` `relayed`: one or more rows got their reply.",
+        "`checkpoint` `asked`: `decision` items wait for the human; every row with all its answers was relayed.",
+        "`no-op` `classifying`: Workers classify the open rows."
+      ]
+    },
+    {
       "id": "charter",
       "file": "phases/charter.md",
       "title": "Charter",
@@ -192,6 +209,20 @@
       "kind": "checkpoint"
     }
   ],
+  "extensionPoints": [
+    {
+      "id": "on-question",
+      "firesAt": "`merge` or `ship` opens a Needs-you item at a Human Gate; `answer` opens a `decision` item; `listen` or `spawn` opens an access item"
+    },
+    {
+      "id": "on-checkpoint",
+      "firesAt": "checkpoint `listening`; `merge` or `ship` exit checkpoint `gated`; `answer` exits checkpoint `asked`"
+    },
+    {
+      "id": "on-terminal",
+      "firesAt": "terminal `human_steering_required` or `run_not_orchestrating`"
+    }
+  ],
   "edges": [
     {
       "from": "router",
@@ -257,6 +288,11 @@
       "from": "router",
       "to": "listen",
       "when": "The event is a Track line, a sibling message, a PR event, a Worker result, or a human reply not yet in the Ledger Events"
+    },
+    {
+      "from": "router",
+      "to": "answer",
+      "when": "A Rounds row is `open`, a `classifying` row has its Worker result recorded, or every `decision` item of an `asked` row is answered"
     },
     {
       "from": "router",

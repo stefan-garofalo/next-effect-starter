@@ -42,6 +42,8 @@ Baked-in scoped guidance:
 ### AGENTS.md
 ## Root Guidance
 
+Before any work, read [`.agents/AGENTS.md`](.agents/AGENTS.md) unless it is already in your context. Its coding rules apply to every change in this repository.
+
 Before working in a directory, read every `AGENTS.md` from the root down to each touched path. Before touching code, read [`.agents/rules/index.md`](.agents/rules/index.md) and apply every rule whose path or task trigger matches.
 
 ## Surface Map
@@ -79,7 +81,7 @@ Hand implementation to scoped workers in plan-derived waves; launch every unbloc
 
 - Run the narrowest proof first: `bun run typecheck`, `bun run lint` (managed oxlint, tsrs type-aware), `bun run test` (vitest), then `bun run build` when routing or config changes.
 - Route change → `bun run next:typegen`.
-- User-facing change → browser check of the affected route, plus `design-taste-frontend` inspect for page design.
+- User-facing change → browser check of the affected route, plus the `design-taste-frontend` `look.mjs` check for page design.
 - Content or cache change → production build, confirm the affected routes prerender and show the change.
 - Record every expected validation that cannot run as a blocker.
 

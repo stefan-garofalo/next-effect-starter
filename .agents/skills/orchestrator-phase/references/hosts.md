@@ -33,19 +33,20 @@ Secret stores seen with this host: a Vaultwarden CLI vault, `$secrets-cli`
 project envs, and the deploy platform's env manager. The Charter names the
 run's own.
 
-## Factory
+## Decorator Host
 
-The host of a Factory Run. The run's VM has its own T3 server: inside the
-run, every Capability uses the [T3 Code](#t3-code) table. Between Factory
-Runs, the relay is the only path.
+The host of a run that a Decorator Skill starts on its own machine. Inside
+the run, every Capability uses the [T3 Code](#t3-code) table. Between such
+runs, the relay is the only path: the decorator's `SKILL.md` names its relay
+tool and the tool's failure modes.
 
 | Capability | Tool | Notes and failure modes |
 | --- | --- | --- |
-| send a line to another run | `factory_send_message(run, text)` on the run-scoped MCP, `run` = the Run of the Siblings row or of the Remote Track, text in the [Relay Envelope](#relay-envelope) | The factory persists the message and writes one `run_events` row before it acknowledges. While the target run is gated and its VM is stopped, the message stays unread and arrives when the VM runs again. After the run's end state its run token is revoked and the call gets nothing. |
-| receive a line from another run | the factory delivers it into the Orchestrator thread as a user turn | The envelope names the sender; the factory's `run_events` row is the record. |
+| send a line to another run | the decorator's relay tool, addressed to the Run of the Siblings row or of the Remote Track, text in the [Relay Envelope](#relay-envelope) | The decorator names when the line is persisted and what happens while the target run is stopped or ended. |
+| receive a line from another run | the decorator delivers it into the Orchestrator thread as a user turn | The envelope names the sender. |
 | adopt a Remote Track | send the adopt brief as a `brief` line through the relay to the Delivery Run | The Remote Track sends its Track lines back as `track-line` lines through the same relay. |
-| read a Remote Track's live state | none across VMs | Its newest relayed line and its send time stand in; Listen gives the `remote` verdict. |
-| settle a Remote Track | none | The Remote Track is its own Factory Run; the factory settles it. |
+| read a Remote Track's live state | none across machines | Its newest relayed line and its send time stand in; Listen gives the `remote` verdict. |
+| settle a Remote Track | none | The Remote Track is its own run; its decorator settles it. |
 
 ## Relay Envelope
 

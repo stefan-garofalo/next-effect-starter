@@ -33,3 +33,8 @@ Include only:
 
 Keep it pointer-heavy, no secrets, no vague "make it work", and <= 4,000
 characters after `/goal`.
+
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.

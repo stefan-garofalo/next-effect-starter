@@ -11,7 +11,6 @@ is not `done`.
 
 - the evidence record and the Triage Record
 - the Bug ticket
-- in a Factory Run, the land reference that the first message carries
 
 ## Steps
 
@@ -20,10 +19,11 @@ is not `done`.
    Bug and holds the before and after evidence. Send `$write-backlog` triage
    writeback for this exact Bug: link the pull request. Done when the
    readback shows the link.
-2. **Merge.** In a Factory Run, follow the land reference: it owns Merge
-   Danger, the merge into the target, and the wait for post-merge pipelines.
-   Outside a Factory Run, hand the human the `$review-phase <base..head>`
-   command for the pull request and stop here with `complete`.
+2. **Merge.** When the pull request is merged into the Environment Target,
+   go to step 3. Otherwise hand the human the `$review-phase <base..head>`
+   command for the pull request and stop here with `complete`. A Decorator
+   Skill that merges attaches at `after-gate ship`; the next ship entry then
+   finds the merge.
 3. **Verify.** After the post-merge pipelines pass, rerun the reproduction
    against the Environment Target. Done when the evidence record shows it
    passes there.
@@ -35,10 +35,10 @@ is not `done`.
 
 - `done`: the fix is merged, verified on the Environment Target, and the Bug
   is closed.
-- `complete`: outside a Factory Run, the pull request is open and the review
-  command is handed to the human.
-- `blocked`: a pipeline, merge or `write-backlog` write fails after the land
-  reference's own retries; the record names it.
+- `complete`: the pull request is open and the review command is handed to
+  the human.
+- `blocked`: a post-merge pipeline or a `write-backlog` write fails; the
+  record names it.
 
 Write the [Debugging Handoff](../references/run-state.md#debugging-handoff)
 with `phase: ship`, `route: fix` and the pull request URL, then re-enter the

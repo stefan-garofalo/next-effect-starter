@@ -42,12 +42,15 @@ only confirmation and closure.
       understanding.
    Inside AFK `delivery-phase`, run sub-step 1 only; `show-me` is `not due`,
    and the confirmation and closure Autonomous Decisions replace the ask.
+   In an Orchestrated Track, run sub-step 1, then send the request as a
+   one-question round by [Orchestrated Track](../SKILL.md#orchestrated-track).
 3. **Record the reply.** Set confirmation to `confirmed` only on the user's
    explicit words, and quote them. When the same reply explicitly closes the
    grill, continue to step 4; otherwise ask for explicit closure. Inside AFK
    `delivery-phase`, set `confirmed` on the confirmation Autonomous Decision,
    record the decision in place of the quote, and continue to step 4 on the
-   closure Autonomous Decision.
+   closure Autonomous Decision. In an Orchestrated Track, the Orchestrator's
+   reply is the explicit words: quote it.
 4. **Close.** On explicit closure:
    1. write the log Closure section and set the status `Closure` line to
       `closed R<N>`;
@@ -70,7 +73,9 @@ understanding), wiki synthesis on explicit closure.
 ## Invariants
 
 - Confirmation and closure come only from the user's explicit words, or,
-  inside AFK `delivery-phase`, from recorded Autonomous Decisions.
+  inside AFK `delivery-phase`, from recorded Autonomous Decisions, or, in a
+  run with a Decorator Skill, from the answer or Autonomous Decision its
+  `before-gate close` Attachment records.
 - Close records no decision; a correction re-enters through `checkpoint`.
 - Wiki synthesis runs only after explicit closure.
 

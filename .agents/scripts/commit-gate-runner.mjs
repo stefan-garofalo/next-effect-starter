@@ -206,6 +206,36 @@ const runCheck = async ({ template, expand, files, cwd, list, output, root }) =>
   };
 };
 
+/** @returns {number} How many checks run at once: `HI_COMMIT_GATE_CONCURRENCY` when it is a positive integer, else 4. */
+const concurrency = () => {
+  const setting = Number(process.env.HI_COMMIT_GATE_CONCURRENCY);
+  return Number.isInteger(setting) && setting > 0 ? setting : 4;
+};
+
+/**
+ * Map `items` through `task` with at most `limit` tasks running at once; results keep item order.
+ * @template T, R
+ * @param {readonly T[]} items - Inputs in order.
+ * @param {number} limit - Most tasks running at once.
+ * @param {(item: T, index: number) => Promise<R>} task - Work for one item.
+ * @returns {Promise<R[]>} One result per item, in item order.
+ */
+const mapBounded = async (items, limit, task) => {
+  /** @type {R[]} */
+  const results = Array.from({ length: items.length });
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      // oxlint-disable-next-line no-await-in-loop -- Each worker runs its tasks one at a time; that is the bound.
+      results[index] = await task(items[index], index);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+};
+
 /** @param {string} name - Public command option. */
 const argument = (name) => {
   const index = process.argv.indexOf(name);
@@ -942,21 +972,19 @@ const checkStaged = async ({ contracts, staged, worktreeRoot }) => {
   const scratch = await mkdtemp(path.join(os.tmpdir(), "hi-commit-gate-"));
   let results;
   try {
-    results = await Promise.all(
-      [...commands.values()].map(async (command, index) => {
-        const list = path.join(scratch, `${index}.files`);
-        await writeFile(list, command.files.map((file) => `${file}\0`).join(""));
-        return {
+    results = await mapBounded([...commands.values()], concurrency(), async (command, index) => {
+      const list = path.join(scratch, `${index}.files`);
+      await writeFile(list, command.files.map((file) => `${file}\0`).join(""));
+      return {
+        ...command,
+        ...(await runCheck({
           ...command,
-          ...(await runCheck({
-            ...command,
-            list,
-            output: path.join(scratch, `${index}`),
-            root: worktreeRoot,
-          })),
-        };
-      }),
-    );
+          list,
+          output: path.join(scratch, `${index}`),
+          root: worktreeRoot,
+        })),
+      };
+    });
   } finally {
     await rm(scratch, { force: true, recursive: true });
   }

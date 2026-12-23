@@ -57,7 +57,6 @@ This prompt spec is a Built Artifact. `hi update` renders it again from Project 
 - `simplify`: `skills/simplify/SKILL.md`
 - `swarm-planner`: `skills/swarm-planner/SKILL.md`
 - `tdd`: `skills/tdd/SKILL.md`
-- `to-factory`: `skills/to-factory/SKILL.md`
 - `wayfinder`: `skills/wayfinder/SKILL.md`
 - `write-backlog`: `skills/write-backlog/SKILL.md`
 - `write-graph-based-skills`: `skills/write-graph-based-skills/SKILL.md`

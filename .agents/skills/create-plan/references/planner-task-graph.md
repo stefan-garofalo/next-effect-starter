@@ -82,4 +82,4 @@ Preserve `$swarm-planner` behavior:
 
 Do not stop between ambiguity reduction and swarm graph construction unless a true blocking ambiguity remains.
 Inside AFK `delivery-phase`, settle that ambiguity as an
-[Autonomous Decision](../../delivery-phase/SKILL.md#afk) and continue; stop only for missing access.
+[Autonomous Decision](../../on-question/SKILL.md#local-afk) and continue; stop only for missing access.

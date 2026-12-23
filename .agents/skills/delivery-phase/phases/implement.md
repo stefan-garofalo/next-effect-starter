@@ -25,6 +25,9 @@ silently renaming them.
   [delivery-status.md](../../write-backlog/references/delivery-status.md) branch.
   Require exact readback before advancing the Task. Planning-only work emits no
   provider lifecycle mutation or readback claim.
+- Fire the [`on-progress`](router.md#extension-points) Extension Point at
+  each task start, Task Gate pass and block; with no attachment, it records
+  nothing.
 - Merge is never deployment evidence. Merge, staging, and production remain
   distinct directly observed facts. Complete a Fog only when production
   evidence covers every accepted resulting Story and Task.

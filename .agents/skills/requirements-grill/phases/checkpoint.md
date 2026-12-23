@@ -16,18 +16,21 @@ Enter only when the router selected this gate:
 
 - the user's response set, when present; inside AFK `delivery-phase`, the
   agent's Autonomous Decision response set
-  ([Inside AFK Delivery](../SKILL.md#inside-afk-delivery))
+  ([Inside AFK Delivery](../SKILL.md#inside-afk-delivery)); in an
+  Orchestrated Track, the Orchestrator's reply
+  ([Orchestrated Track](../SKILL.md#orchestrated-track))
 - the status file (Current Round, Branch Dashboard, Technical Grounding,
-  Precision Inputs, Required Calls, Glossary) and the log
+  Precision Inputs, Closed Rounds, Required Calls, Glossary) and the log
+- the round's `$show-me` view, when `round` built one
 - the [Altitude Ladder](router.md#altitude-ladder)
 
 ## Actor-Like Gate Boundary
 
 Checkpoint owns answer recording, Altitude bookkeeping, next-level
-derivation, frontier recompute, and the round's required-call evidence. It
-delegates terminology to `$domain-modeling` and the gap scan to
-`$flow-lenses`, then reconciles their outputs into questions, parks, or
-deferrals.
+derivation, frontier recompute, the round's required-call evidence, and the
+round diagram. It delegates terminology to `$domain-modeling` and the gap
+scan to `$flow-lenses`, then reconciles their outputs into questions, parks,
+or deferrals.
 
 ## Bounded Action
 
@@ -100,10 +103,35 @@ Run every step on every response set, a partial set included. On route rows
    derived ids, or `not due`). A call that could not run is written as
    `missing` with the reason; the router holds the next round until it runs.
 10. **Persist.** Write the status file and log before leaving the gate.
+11. **Diagram.** When step 1 recorded an answer for round R<N>, or the R<N>
+    `diagram` line is absent or `missing`, write the round diagram
+    `<wiki-root>/content/docs/project/grilling/<topic>-rounds/r<N>.html`.
+    A later pass for the same round rewrites it.
+    - Content: the round's `$show-me` view with each accepted answer on its
+      question. Inside AFK `delivery-phase`, `round` builds no view: choose
+      it here by `$show-me`.
+    - One self-contained HTML file: inline `<style>` with its own light and
+      dark colors; no `<script>`; nothing loaded from outside the file (no
+      external `src`, `href`, `@import`, or `url()`). A Mermaid view becomes
+      CSS-grid boxes or inline SVG.
+    - `<head>` carries `<meta>` tags `hi:grill-topic` (`<topic>`), `hi:round`
+      (`R<N>`), `hi:altitude`, `hi:questions` (the round's question ids), and
+      `hi:run` (`local` without a decorator).
+    - Each drawn decision or component carries `data-hi-ref`: a knowledge
+      item of this repository as `<kind>/<localKey>` (a grill decision is
+      `grill-decision/<topic>#Q<N>`), or a component as
+      `component:<ComponentId>`.
+
+    Then write `diagram: R<N> run — <path>` under Required Calls, add or
+    replace the round's
+    [Closed Rounds](../references/artifact-output.md#closed-rounds) row, and
+    commit the diagram, the status file, and the log in one commit. A failed
+    write or commit is written as `diagram: R<N> missing — <reason>`.
 
 Required calls: `$domain-modeling` and `$flow-lenses` on every response set;
-for an L3 derivation, `$codebase-design`, the applicable stack skills,
-`$opensrc`, and `$show-me`.
+`$show-me` for the diagram view when `round` built none; for an L3
+derivation, `$codebase-design`, the applicable stack skills, `$opensrc`, and
+`$show-me`.
 
 ## Invariants
 
@@ -114,6 +142,7 @@ for an L3 derivation, `$codebase-design`, the applicable stack skills,
 - A Target Altitude only rises.
 - No planning item from the [Altitude Ladder](router.md#altitude-ladder)
   exclusions enters a question.
+- Only `checkpoint` writes a round diagram.
 
 ## Completion Evidence
 
@@ -125,12 +154,15 @@ for an L3 derivation, `$codebase-design`, the applicable stack skills,
   reads `none`
 - each candidate gap is a question, resolved by evidence, parked, or deferred
 - the Branch Dashboard shows current Target and Settled Altitudes
+- `<topic>-rounds/r<N>.html` exists with the round's accepted answers, its
+  `diagram` line and Closed Rounds row name it, and one commit holds it with
+  the status file and log
 
 ## Declared Exits
 
 - `complete` `recorded`: every step is done and persisted.
-- `blocked` `call_failed`: a required call cannot run; it is written as
-  `missing` with the reason.
+- `blocked` `call_failed`: a required call or the diagram step cannot run;
+  it is written as `missing` with the reason.
 - `human_steering_required`: the response set asks for work beyond the grill
   (implementation, a plan, a code edit) or changes a decision this grill does
   not own; the record names the decision needed. Inside AFK

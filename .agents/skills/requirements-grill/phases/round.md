@@ -65,6 +65,9 @@ frontier. Round never records an answer; `checkpoint` does.
    [Round Message](../SKILL.md#round-message) order: the view renders first.
    Inside AFK `delivery-phase`, run `$grilling` only: build no view, send
    the round to no one, and record `wait-what` and `show-me` as `not due`.
+   In an Orchestrated Track, run `$grilling`, then write and escalate the
+   round by [Orchestrated Track](../SKILL.md#orchestrated-track) in place
+   of presenting it.
 5. **Complete a round (route row 11).** Present, through the missing call,
    the round's remaining `unanswered` questions; when none remain, present the
    round's accepted answers for the user to correct. Inside AFK
@@ -73,7 +76,8 @@ frontier. Round never records an answer; `checkpoint` does.
    [Required Calls](../references/artifact-output.md#required-calls):
    `grilling`, `wait-what`, and `show-me` with the view name and the surface
    it rendered on; add `wayfinder`
-   when step 2 ran. Then stop for the user's answers. Inside AFK
+   when step 2 ran. Then stop for the user's answers (in an Orchestrated
+   Track, the Orchestrator's reply). Inside AFK
    `delivery-phase`, write the response set as Autonomous Decisions instead
    and exit `answered_autonomously`.
 

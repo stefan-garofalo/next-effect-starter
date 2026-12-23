@@ -9,8 +9,9 @@ and the caller records it.
 | Bug entry | `.devpunks/delivery/<bug key>/`, the ticket key in lower case, such as `.devpunks/delivery/col-123/` |
 | Standalone | `.devpunks/debugging/<slug>/`, a slug of the symptom |
 
-A Bug Run uses the delivery folder because the Factory reads every run's done
-signal from `.devpunks/delivery/<goal>/handoff.md`; the Bug key is the goal.
+A Bug Run uses the delivery folder because the run's caller reads every run's
+done signal from `.devpunks/delivery/<goal>/handoff.md`; the Bug key is the
+goal.
 
 ## Files
 
@@ -56,7 +57,7 @@ files it points to. A field that current evidence contradicts loses, and the
 next exit rewrites it.
 
 The fix route commits the run dir with the fix. The other routes leave it in
-the working tree, where the Factory reads it.
+the working tree, where the run's caller reads it.
 
 ## Debugging Result
 

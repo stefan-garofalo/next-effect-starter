@@ -16,6 +16,11 @@ Create implementation plans with explicit task dependencies optimized for parall
 5. **Atomic Tasks**: Each task is independently executable by a single agent
 6. **Review Before Yield**: A subagent reviews the plan for gaps before finalizing
 
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
+
 ## Process
 
 ### 1. Research
@@ -26,7 +31,7 @@ Create implementation plans with explicit task dependencies optimized for parall
 
 ### 1a. Optional: Stop to Clarification Questions
 
-- If the architecture is unclear or missing STOP AND YIELD to the user, and request user input (AskUserQuestions) before moving on. Always offer recommendations for clarification questions.
+- If the architecture is unclear or missing STOP AND YIELD to the user, and request user input before moving on. Always offer recommendations for clarification questions.
 - If architecture is present, skip 1a and move onto next step. 
 
 ### 2. Documentation
@@ -44,7 +49,6 @@ When anything is unclear or could reasonably be done multiple ways:
 - Do not make assumptions about scope, constraints, or priorities
 - Questions should reduce risk and eliminate ambiguity
 - Always offer recommendations for clarification questions.
-- Use request_user_input or AskUserQuestion tool if available. 
 
 ### 4. Create Dependency-Aware Plan
 

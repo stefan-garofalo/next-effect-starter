@@ -8,8 +8,31 @@ disable-model-invocation: true
 
 Requirements Phase is independently invocable. It is the only orchestration
 route for `requirements-grill -> create-architecture -> create-spec -> write-backlog -> create-plan`.
-After grill closure it runs that chain as parallel **lanes** that meet at
-**joins**: each join waits only for the identity it binds.
+It is a Durable Workflow Graph with six gates: `grill`, `compile`,
+`spec-join`, `projection`, `plan-join` and `result`. After grill closure the
+chain runs as parallel **lanes** inside `compile` and `projection` that meet
+at **joins**: each join waits only for the identity it binds.
+
+## Bootstrap
+
+1. Load [the router](phases/router.md) on every invocation and resume.
+2. **Decorators** ([Decorator Skills](../write-graph-based-skills/references/authoring-contract.md#decorator-skills)).
+   Read `decorators` from the Requirements Handoff (on entry: from the
+   prompt; inside delivery: from the Delivery Handoff). For each decorator,
+   load its `SKILL.md`, then its `references/requirements-phase.md`, and
+   write `decorators: <decorator>[, <decorator>]` in the Requirements Handoff
+   (inside delivery: write nothing). A named decorator that is not installed
+   stops the run at entry as missing access. No `decorators` entry: run the
+   core skill.
+3. Recompute the route from current evidence and the Requirements Handoff;
+   the transcript is never required.
+4. Load exactly the one gate the router selects, or return its single
+   terminal, checkpoint or blocked outcome.
+5. After the gate writes its durable outcome, re-enter this bootstrap. Stop at
+   a terminal, checkpoint or blocked outcome.
+
+The router is the only route authority. Gate files own executable work and
+every child-skill activation.
 
 ## Inputs
 
@@ -19,9 +42,9 @@ After grill closure it runs that chain as parallel **lanes** that meet at
 - Plan-only input: a current retained pair and Write Backlog result whose
   `PLAN.md` is missing, stale, or needs an execution-only amendment within
   accepted bounds (from `delivery-phase` or `implement-spec`). Skip the grill
-  and both compilers; run the plan lane and plan join only, with `create-plan`
-  on the same spec folder. A change to accepted architecture decisions is not
-  plan-only: it returns to `requirements-grill`.
+  and both compilers; run the plan lane of `projection` and `plan-join` only,
+  with `create-plan` on the same spec folder. A change to accepted
+  architecture decisions is not plan-only: it returns to `requirements-grill`.
 - Optional Finder context, only when the caller supplies a Fog, Finder child,
   Research child, Prototype child, or durable Finder handoff. Resolve the exact
   identity and its owning Fog graph. Load only that graph. Requirements Phase
@@ -29,6 +52,11 @@ After grill closure it runs that chain as parallel **lanes** that meet at
 
 The optional context loader is an input adapter to this phase, not a second
 workflow or a Finder lifecycle owner.
+
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
 
 ## Inside Delivery
 
@@ -48,101 +76,56 @@ question tool:
 
 Only missing access stops this phase for the human: a configured provider
 that fails, or missing credentials or permissions, returns the blocked
-backlog delta of step 8.
+backlog delta of `plan-join`.
+
+The delivery parent owns `handoff.md` of the goal. Inside delivery, this phase
+writes no Requirements Handoff: each gate's durable outcome is its own
+artifacts, and `result` returns the Requirements result to the delivery
+`spec` phase.
 
 ## Orchestrated Track
 
 When the brief names an Orchestrator thread, this phase is the shaping step
-of an `$orchestrator-phase` Track; the human grills here as usual. When step 9
-returns the Requirements result, send one line to the Orchestrator thread:
-`grill closed` with the result's architecture, specification and plan
-identities. The Orchestrator then starts `$delivery-phase` in this same
-thread. Send one line for any stop, with its blocked delta. Send state
-changes only, never acks.
+of an `$orchestrator-phase` Track. With the Charter's Grill desk `on`, every
+question of every gate escalates to the Orchestrator through `$on-question`,
+and `requirements-grill` posts its rounds by its
+[Orchestrated Track](../requirements-grill/SKILL.md#orchestrated-track) map.
+With the desk `off`, the human grills here as usual.
 
-## Workflow
+- **Lines.** Send the Orchestrator thread one line at each state change:
+  `round posted` (from the grill), `grill closed` (the `grill` gate's
+  `grill_closed`), and `requirements done` (the `result` gate: the
+  architecture, specification and plan identities and the head commit). The
+  Orchestrator starts delivery in this same thread on `requirements done`.
+  Send one line for any stop, with its blocked delta. State changes only,
+  never acks.
+- **Own folder.** Write this Track's architecture, specification and plan in
+  its own spec folder. A sibling Track's contract is a linked dependency,
+  never an edit in that Track's folder.
+- **Branch, no PR.** Commit and push the artifacts to the Track branch; they
+  ride in the Track's delivery PR.
+- **Decisions.** Import the Charter's Grill Sources and every Amendment of the
+  run's `grill.md` as answered.
 
-1. Select the applicable input contract above. Complete entry when the direct
-   scope is bounded or the supplied context graph resolves exactly.
-2. Read the matching `requirements-grill` status before its log. Summarize
-   accepted, rejected, superseded, parked, and unresolved branches. If no
-   matching status exists, start the bounded Requirements Grill directly.
-3. While material decisions remain open, use `requirements-grill` for the
-   interview: HITL when standalone, AFK inside delivery. Research
-   recommendations are evidence, not decisions. Complete
-   this step when every material branch is settled at its Target Altitude or
-   explicitly parked.
-4. **Compile wave.** When the user confirms shared understanding (inside
-   delivery, the grill's confirmation Autonomous Decision) and the
-   remaining branches are closed or explicitly parked, start three lanes at
-   once from the same grill status and log. The architecture lane is the
-   critical path and runs in this agent; the other two run in subagents.
-   - **Architecture lane:** invoke `create-architecture`. Require its
-     artifact contract in the installed `create-architecture` skill's
-     `references/artifact-contract.md`:
-     sibling `ARCHITECTURE.md`, `status: compiled`, `readiness: agent-ready`, exact
-     source identities and accepted details, and verified retained blob URL.
-     Architecture compilation requires no spec input.
-   - **Spec lane** (subagent): invoke `create-spec` in draft mode: its steps
-     1 to 4 from the confirmed sources, with the candidate written outside the
-     planning surface. The draft waits for no architecture.
-   - **Discovery lane** (subagent): run `planning-discovery` for
-     `create-plan`; when a backlog provider is configured, also run step 1 of `write-backlog` to
-     prove the destination. Both are readonly.
-
-   Complete this step when every lane returns. An `architecture-not-ready`
-   result discards the spec draft and returns each exact gap to its upstream
-   owner; unresolved decisions return to `requirements-grill`. A missing
-   backlog destination returns its exact `hi ensure` guidance now.
-   With no subagents, run the spec and discovery lanes inline after the
-   architecture lane; the joins stay.
-5. **Spec join.** After `architecture-written`, invoke `create-spec` with that
-   exact retained architecture, the spec lane's draft, and the same confirmed
-   sources. Create Spec checks the draft against the architecture, assigns
-   real outcome and criterion codes, completes the architecture's canonical Spec traceability
-   mapping, and retains the enriched architecture before binding its final
-   immutable identity in the spec. This metadata amendment accepts no new design.
-   The compiler preserves source question anchors and unchanged codes/selectors.
-   This order applies to every delivery, including existing, resumed and local
-   work; reuse only current, matching retained artifacts with complete mapping.
-6. Require `create-spec` to verify both retained artifact URLs and the spec's
-   reference to the enriched architecture, then push or explicitly retain the
-   spec commit before `write-backlog` can run. Pending or unresolved mappings and
-   local-only artifacts return the compiler's atomic `spec-not-ready` result.
-7. **Projection wave.** After `spec-written`, start both lanes at once:
-   - **Backlog lane** (subagent): honor the caller's accepted provider
-     projection boundary; a missing boundary returns a blocked backlog delta
-     while retaining the compiled pair (inside delivery, an Autonomous
-     Decision by [Inside Delivery](#inside-delivery)). Pass the verified
-     stable blob URL and current provider evidence to `write-backlog`. Write Backlog derives the
-     Stories, Tasks, and blocker graph supported by the accepted result. With
-     no prior Finder projection, it may reuse, enrich, or create the
-     accepted placement through Product Area, Initiative, and Epic before
-     placing those delivery items.
-     Each Story is a shippable product outcome.
-     Each Task is atomic, independently
-     ownable, and understandable from its Story and stable specification.
-     With no backlog provider configured, this lane does not start.
-   - **Plan lane** (this agent, since `create-plan` may grill the user or,
-     inside delivery, settle Autonomous Decisions): invoke
-     `create-plan` with the retained pair and the discovery lane's report. It
-     runs every step before its task graph while the backlog lane runs.
-8. **Plan join.** Route on the Write Backlog result. A written result resumes
-   `create-plan` at its task graph with that result. With no backlog provider,
-   `create-plan` continues at once with `task_identity_mode: planning-only`.
-   A blocked result (a configured provider failed, or credentials,
-   permissions, or a standalone projection boundary are missing) stops this
-   phase with no plan and returns the exact blocked delta.
-   Require `create-plan` to commit and push or explicitly retain `PLAN.md`,
-   then verify its immutable blob URL resolves bytes matching the plan. Complete
-   this step when the retained plan is verified or the blocked result returns.
-9. Return one stable Requirements result naming the retained architecture,
-   specification and plan, their exact identities and verified stable blob URLs,
-   plus the Write Backlog result and exact residual delta. The result is ready
-   for `delivery-phase`.
+## Messages
 
 Write every message the user reads in this phase, including relayed subagent
 reports, through `$wait-what`.
+
+## Phase Files
+
+- [phases/router.md](phases/router.md): select one gate or outcome; holds the
+  Extension Points and the Requirements Handoff.
+- [phases/grill.md](phases/grill.md): close the decisions through
+  `requirements-grill`.
+- [phases/compile.md](phases/compile.md): architecture, spec draft and
+  discovery lanes.
+- [phases/spec-join.md](phases/spec-join.md): final spec and enriched
+  architecture.
+- [phases/projection.md](phases/projection.md): backlog and plan lanes.
+- [phases/plan-join.md](phases/plan-join.md): route on the Write Backlog
+  result and retain the plan.
+- [phases/result.md](phases/result.md): return the Requirements result.
 
 ## Boundary
 

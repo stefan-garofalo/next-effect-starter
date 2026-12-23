@@ -6,7 +6,9 @@ brackets or links.
 
 1. **Needs you.** Every open Needs-you item, one line each, led by its id:
    `N3 — Merge the chat release PR (new functionality): reply "go N3".`
-   Write "nothing" when the list is empty.
+   A `decision` item takes its full form from
+   [Decision Items](grill-desk.md#decision-items), so the human can answer
+   without opening the round. Write "nothing" when the list is empty.
 2. **Changed since last report.** State changes only: Tracks that moved,
    merges, releases, deploys, verifications, Autonomous Decisions taken.
 3. **Running.** Each live Track and Worker in one line, with the verdict of

@@ -10,6 +10,7 @@
     "react",
     "requirements",
     "research",
+    "shadcn",
     "subagents",
     "tanstack-query",
     "typescript"

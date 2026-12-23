@@ -5,14 +5,14 @@ Use this reference after input readiness passes and before writing the file.
 ## Domain resolution
 
 - The spec path is `<resolved-specs-root>/<domain>/<folder-name>/SPEC.md`.
-- Resolve `<resolved-specs-root>` during discovery:
-  - `apps/wiki/content/docs/project/specs` for routed project wiki repos
-  - `apps/wiki/specs` for legacy source-wiki repos
+- Resolve `<resolved-specs-root>` during discovery, where `<wiki-root>` is the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists):
+  - `<wiki-root>/content/docs/project/specs` for routed project wiki repos
+  - `<wiki-root>/specs` for legacy source-wiki repos
   - `docs/specs` when no wiki planning surface exists
 - Use the exact existing domain directory name from `<resolved-specs-root>/` when one clearly applies.
 - If no existing spec domain applies, create a concise kebab-case domain from the request or backlog area.
 - If multiple domains are touched, choose the primary owner and describe the cross-domain aspect in the spec body.
-- Do not create `apps/wiki/domains/` as part of spec authoring.
+- Do not create `<wiki-root>/domains/` as part of spec authoring.
 
 ## Folder-name rules
 

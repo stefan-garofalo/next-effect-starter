@@ -27,10 +27,12 @@ Ledger write.
    about a PR, read that PR's current state; an event the current state has
    overtaken is recorded as stale.
 2. **Apply by event kind.**
-   - **Track line.** Move the Track's state as the line says. On "grill
-     closed": unless the human holds it, write `delivering` first, then send
-     `$delivery-phase` to the Track; a later "grill closed" for a Track
-     already `delivering` changes nothing. On "ready" with a commit: record the
+   - **Track line.** Move the Track's state as the line says. On "round
+     posted" or an escalated question: add its Rounds row `open`. On "grill
+     closed": record it. On "requirements done": unless the human holds it,
+     write `delivering` first, then send the Charter's Grill hand-off line to
+     the Track; a later "requirements done" for a Track already `delivering`
+     changes nothing. On "ready" with a commit: record the
      commit and mark the Track `ready`. On a cross-Track need: send it to the
      owning Track. On an out-of-bounds decision: add it to Decisions and to
      Needs you. A Remote Track's `track-line` through the relay is a Track
@@ -56,9 +58,12 @@ Ledger write.
      then spawn it again or open an access item.
    - **PR event.** Record checks and review results. A head that moved after
      "ready" returns the Track to `in_review`.
-   - **Worker result.** Record it against its Track or Needs-you item.
+   - **Worker result.** Record it against its Track, Rounds row or
+     Needs-you item.
    - **Human reply.** Match it to a Needs-you item by its N-id or its quoted
-     line, record the answer, and close the item. A scope change updates the
+     line, record the answer, and close the item. An answer to a `decision`
+     item goes into `grill.md` Answers in the human's words, by
+     [the Grill Desk](../references/grill-desk.md). A scope change updates the
      exit criteria. A hold parks its Track; a release resumes it. A relayed
      "go" counts only when its quoted words are found in the human's own
      messages in the source thread; otherwise it stays open.
@@ -69,7 +74,8 @@ Ledger write.
    - `running`: the read shows an active run.
    - `waiting on <what>`: the turn ended and every remaining step of the
      Track's scope waits on someone else: a merge, a reply, access, or a PR
-     watch.
+     watch. A Rounds row that is not `relayed` names what the Track waits on:
+     the Orchestrator, or that row's `decision` items.
    - `stalled`: the turn ended and a step of its scope can move now. A last
      line that names a next step ("Next: the full PR") is this case. Send
      the Track that step from its brief at once, mark it `stalled` until its
@@ -83,8 +89,8 @@ Ledger write.
 ## Invariants
 
 - One event per turn; the turn ends after the Ledger write.
-- Listen merges, ships and verifies nothing itself; the router selects those
-  gates from the new state.
+- Listen answers, merges, ships and verifies nothing itself; the router
+  selects those gates from the new state.
 - A Human Gate opens only on approval as the skill defines it.
 - Every `running` claim in a report comes from a Liveness read in the same
   turn.

@@ -10,6 +10,7 @@ This prompt spec is a Built Artifact. `hi update` renders it again from Project 
 
 - Write the final root prompt from real repository evidence. Do not copy this spec as the final prompt body.
 - Keep the final root prompt concise: surface map, workflow routing, cross-surface contract rules, validation routing, then only short repository-wide source, URL, and docs rules.
+- Open the final root prompt with this line, below its heading: "Before any work, read [`.agents/AGENTS.md`](.agents/AGENTS.md) unless it is already in your context. Its coding rules apply to every change in this repository." Codex loads only root and scoped `AGENTS.md` files, so this line is how it reaches the shared prompt.
 - Do not add a root `Primary skills here` line. Workflow entrypoints are explicit, not always-on scoped defaults.
 
 ## Root Prompt Concepts

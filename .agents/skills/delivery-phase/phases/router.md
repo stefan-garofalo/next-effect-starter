@@ -72,3 +72,12 @@ reading as an out-of-bounds [Autonomous Decision](../SKILL.md#afk).
 Same-goal revision, resume, rebase, commit, retry and handoff keep the goal's
 Pass Reports, so its pass count persists. Only an explicitly new delivery goal
 with new accepted bounds starts a new `reviews/` folder and count.
+
+## Extension Points
+
+| Point           | Fires at                                                                                                                                        | Evidence passed                                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `on-question`   | a pending question in a gate or inner step, before the local AFK action settles it as an Autonomous Decision; the router's unclear-goal reading | the question, its recommended answer and evidence; the Delivery Handoff `autonomous_decisions`                        |
+| `on-checkpoint` | none                                                                                                                                            | none                                                                                                                  |
+| `on-terminal`   | terminal `human_steering_required`; `closeout` exit `done`                                                                                      | the common Phase Result in the Delivery Handoff file; the closeout report; the PR with its Autonomous Decisions Block |
+| `on-progress`   | each delivery checkpoint: in `implement`, each task start, Task Gate pass and block; in `closeout`, the PR-ready handover (step 7) | the plan tasks with their states (`todo`, `active`, `done`, `blocked`); the request's newest Round diagram `grilling/<topic>-rounds/r<N>.html` (highest `N`) and the pushed commit of its last change; what changed since the last checkpoint |

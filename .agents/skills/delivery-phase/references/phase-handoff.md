@@ -57,7 +57,9 @@ The Delivery Handoff of a goal lives in one file, `<goal_dir>/handoff.md`
 2. **Format.** A `# Delivery Handoff` heading, then one `field: value` line per
    envelope field in envelope order. A field with several values puts each
    value on its own `  - ` line under the field. Other readers parse these
-   field names, so keep each name and its meaning stable.
+   field names, so keep each name and its meaning stable. A Decorator Skill
+   adds its own lines after the envelope fields, such as `decorators:`; its
+   `SKILL.md` names each line.
 3. **Commit.** The next path-limited commit that delivery makes stages the file
    with its own paths. Closeout's final commit always includes it. A write
    after the last commit stays in the working tree.

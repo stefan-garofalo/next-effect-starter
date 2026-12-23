@@ -21,6 +21,9 @@ Preserve `$tdd` behavior:
 - for code-before-RED recovery, require the executor to write the intended public-result test, capture real failure, patch to pass, and mark `tdd_status: recovered`
 - record `codebase_design_notes` when interface depth, seam placement, or adapter strategy affects the task shape
 
+When choosing the public seam and planned coverage, read
+[test retention](../../tdd/high-signal-tests.md#decide-retention-after-green).
+
 ## Execution metadata
 
 `tdd_status` must be one of:

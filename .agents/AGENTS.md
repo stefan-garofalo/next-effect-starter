@@ -35,21 +35,17 @@ Before implementing:
 
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
-## 3. Surgical Changes
+## 3. Proactive Cleanup
 
-**Touch only what you must. Clean up only your own mess.**
+**Leave the code you touch cleaner than you found it.**
 
 When editing existing code:
 
-- Don't "improve" adjacent code, comments, or formatting by default.
-- Don't refactor things that aren't broken by default.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it. Don't delete it by default.
-- If adjacent code materially affects correctness, clarity, maintainability, or the requested change, changing it is allowed. Fight entropy, do not preserve harmful local minima.
+- Improve the code, comments, and formatting around your change.
+- Refactor nearby code that is unclear, duplicated, or fragile.
+- Delete dead code when you find it, including code that was dead before your change. First prove it is unused: search for callers, exports, dynamic references, and config.
+- Remove the imports, variables, functions, and code paths that your change makes unused.
+- Match the existing style.
+- Keep behavior the same during cleanup, and prove it with the tests that cover that code.
 
-When your changes create orphans:
-
-- Remove imports, variables, functions, and code paths that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request or to necessary entropy-reducing support for that request.
+The test: Every changed line delivers the user's request or leaves the code cleaner.

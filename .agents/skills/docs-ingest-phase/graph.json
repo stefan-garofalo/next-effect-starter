@@ -39,6 +39,20 @@
     }
   ],
   "outcomes": [],
+  "extensionPoints": [
+    {
+      "id": "on-question",
+      "firesAt": "Routing Order 1 scope question; Routing Order 3 target-reader question; the `public-docs` Fragment Sufficiency Checkpoint"
+    },
+    {
+      "id": "on-checkpoint",
+      "firesAt": "none"
+    },
+    {
+      "id": "on-terminal",
+      "firesAt": "the no-op report; the gap report stop; the last branch outcome"
+    }
+  ],
   "edges": [
     {
       "from": "router",

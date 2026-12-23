@@ -15,18 +15,24 @@ runtime evidence.
 ## Quick Start
 
 1. Classify the entry below.
-2. Read [phases/router.md](phases/router.md) and select one gate or outcome
+2. **Decorators** ([Decorator Skills](../write-graph-based-skills/references/authoring-contract.md#decorator-skills)).
+   Read `decorators` from the
+   [Debugging Handoff](references/run-state.md) (on entry: from the prompt).
+   For each decorator, load its `SKILL.md`, then its
+   `references/debugging-phase.md`, and write
+   `decorators: <decorator>[, <decorator>]` in the Debugging Handoff. A named
+   decorator that is not installed stops the run at entry as missing access.
+   No `decorators` entry: run the core skill.
+3. Read [phases/router.md](phases/router.md) and select one gate or outcome
    from current evidence.
-3. Load only the selected gate from `phases/`. Complete it and write its
+4. Load only the selected gate from `phases/`. Complete it and write its
    record.
-4. Re-enter the router. Stop at a terminal or blocked outcome.
+5. Re-enter the router. Stop at a terminal or blocked outcome.
 
 ## Entry Modes
 
 - **Bug entry:** the input is a Bug ticket: a Bug Run, or a human who names a
   Bug. Triage runs first. Every ticket change goes through `$write-backlog`.
-  A Factory Run is known by the land reference that its first message
-  carries.
 - **Standalone:** a runtime symptom with no ticket, on a developer machine.
   The fix path runs; there is no triage and no ticket write. The run ends by
   handing the human the `$review-phase` command.
@@ -63,6 +69,11 @@ Debugging Result), [escalation criteria](references/escalation-criteria.md)
 [State Inventory](references/state-inventory.md) and the
 [State Bug path](references/state-bug.md). `graph.json` is generated from the
 router and gates by `write-graph-based-skills`.
+
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
 
 ## Inside AFK Delivery
 

@@ -31,6 +31,11 @@ routed `requirements-grill` status artifact. Preserve its canonical terms;
 route proposed terminology changes through `requirements-grill` instead of
 silently renaming them.
 
+## OnQuestion
+
+Route each pending user question through [`$on-question`](../on-question/SKILL.md);
+it picks the HITL, local AFK or decorated action.
+
 ## Inside AFK Delivery
 
 Inside AFK `delivery-phase`, each pending user question in this skill becomes an
@@ -96,7 +101,7 @@ Provider mechanics remain inside `write-backlog`.
 
 ## Quick start
 
-1. Resolve the target spec folder by checking, in order: `apps/wiki/content/docs/project/specs/<domain>/<spec>/`, legacy `apps/wiki/specs/<domain>/<spec>/`, then `docs/specs/<domain>/<spec>/`.
+1. Resolve the target spec folder by checking, in order: `<wiki-root>/content/docs/project/specs/<domain>/<spec>/`, legacy `<wiki-root>/specs/<domain>/<spec>/`, then `docs/specs/<domain>/<spec>/`, where `<wiki-root>` is the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists).
 2. Read `references/lifecycle.md` and verify its required Architecture/SPEC pair
    before any direct or resumed execution, including local plans and repair.
    Follow the shared execution contract exactly.

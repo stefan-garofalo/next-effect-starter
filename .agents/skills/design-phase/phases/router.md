@@ -115,3 +115,11 @@ counter and the open round from the handoff's Round State before row 12.
   blocker names the missing evidence.
 - gate: load exactly that flat phase file; sibling gates stay outside the
   current trace.
+
+## Extension Points
+
+| Point           | Fires at                                                                                                                                                                         | Evidence passed                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `on-question`   | `brand`, `compose` or `verdict` asks for the user's reply; `intake` exit blocked `intake_low_confidence`; blocked `design_target_unclear`; a gate exit `human_steering_required` | the design handoff with its Route Trace; the presented boards, Compositions or round; the recorded question or decision |
+| `on-checkpoint` | checkpoint `brand_acceptance_required`, `composition_acceptance_required` or `verdict_required`                                                                                  | the design handoff; the pending decision and its durable links                                                          |
+| `on-terminal`   | terminal `human_steering_required`, `requirements_phase_return` or `design_complete`                                                                                             | the design handoff with its Route Trace; the promote commit; the backlog outcome; the delivery brief                    |

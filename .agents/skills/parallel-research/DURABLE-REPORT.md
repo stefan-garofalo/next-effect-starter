@@ -6,9 +6,8 @@ written to the project wiki before the run can complete.
 
 ## Contract
 
-1. Resolve `<wiki-root>` using the repository convention (`apps/wiki` for a
-   monorepo, `wiki` for a single-repo project), then read `<wiki-root>/AGENTS.md`
-   before writing. The consolidated report path is always
+1. Resolve `<wiki-root>` as the wiki root (`apps/wiki`, `apps/frontend/wiki`, `app/wiki` or `wiki`, the one that exists),
+   then read `<wiki-root>/AGENTS.md` before writing. The consolidated report path is always
    `<wiki-root>/content/docs/project/research/<slug>-research-report.md`, as a
    sibling to `project/grilling`. Keep it in the private project wiki: do not
    substitute `public-docs`, `specs`, or a context-only handoff. If the

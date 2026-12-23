@@ -22,10 +22,9 @@ from a cause in the evidence record that the
 2. Send `$write-backlog` Fog intake for one Fog, with this Bug as its
    provenance, then triage writeback for this exact Bug: link the Fog and
    close the Bug.
-3. Notify: in a Factory Run, the handoff's `outcome: done` with
-   `route: product_decision` lets the Factory settle the run and notify the
-   Owner. Outside a Factory Run, name the Fog in the exit report for the
-   human.
+3. Notify: name the Fog in the exit report for the human. The handoff's
+   `outcome: done` with `route: product_decision` is the done signal that the
+   run's caller reads.
 
 Done when the readback shows the Fog, its link on the Bug, and the closed Bug.
 
